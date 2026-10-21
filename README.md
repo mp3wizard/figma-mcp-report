@@ -40,6 +40,22 @@
 
 ## Changelog
 
+### อัปเดต 21 ต.ค. 2026 — Official 40 → 42 tools (+ generate_image, send_code_to_figma); Console ไม่มี release ใหม่
+
+**Figma Official MCP — 40 → 42 tools** (นับจาก remote connector จริง 21 ต.ค.; guide repo v2.2.126 → v2.2.163)
+- `generate_image`: สร้างภาพ AI วางลงไฟล์ Design/FigJam/Slides (3 model, กิน Figma AI credits)
+- `send_code_to_figma`: นำเข้าโปรเจกต์โค้ดเข้า Figma Code (Make) หรือ code layer ใน Design (flow 2 ขั้น upload → import)
+- Skills ใหม่: `figma-spec` (Figma Specs, ต้อง `whoami` ยืนยัน `specs_enabled`) และ `figma-code-workflows`; เพิ่ม plugin Antigravity ใน guide repo
+- ที่มา: schema ของ connector + guide repo + Figma release notes (Config India, 15 ต.ค.) — ยังไม่ได้ทดสอบเรียก tool จริง
+
+**Figma Console MCP — ยัง v1.40.9 / 121 tools** (upstream ไม่มี release หลัง 2 ต.ค.). PR เปิดอยู่ยังไม่ merge: #139 `figma_get_comments` แบบ threaded/compact + paging, #138 รายงานผล `figma_execute` ที่มาหลัง timeout
+
+**เช็คซ้ำ MCP/CLI ที่เหลือ (21 ต.ค.) และแก้ข้อมูลผิดของรอบก่อน**
+- Framelink: **v0.12.0 → v0.13.2** (18 มิ.ย.) ยัง 2 tools — รอบ 4 ก.ค. เขียนว่า "ยัง v0.12.0" ซึ่งผิด. v0.13.0: tree output เป็นค่าเริ่มต้น + dedup ลด payload ~49-64%, รองรับ grid auto-layout, root width แบบ contextual, outlined/inset stroke, bearer token ต่อ request. stars 16,033; npm ~55.6K/สัปดาห์ (จาก ~105K)
+- Claude Talk to Figma: ไม่เปลี่ยน (v1.0.0 / 93 tools, stars 672)
+- Sunnyside: 27 tools เท่าเดิม แต่ version จริง **0.4.2** (รอบก่อนเขียน 0.4.4 ผิด); commit 19 เม.ย. เขียน Dev Mode bridge ใหม่บน Streamable HTTP
+- figma-cli: ยัง v2.2.5 (tag); มี fix ยังไม่ release (21 ต.ค.) เชื่อมต่อไฟล์ Figma Slides ได้ + เคารพ `FIGMA_FILE`; npm `figma-ds-cli` ล่าสุด 2.2.1
+
 ### อัปเดต 3 ต.ค. 2026 — Official 25 → 40 tools + Slides presenter notes + Console v1.40.9
 
 **Figma Slides — presenter notes เขียนได้เฉพาะ Official**

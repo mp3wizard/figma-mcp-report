@@ -881,8 +881,8 @@
     <div class="stats" aria-label="ภาพรวมตลาด">
       <div class="stat">
         <div class="stat-label">Top server by stars</div>
-        <div class="stat-value" id="heroStars">15.0K</div>
-        <div class="stat-trend up">▲ Framelink (Jun 2026)</div>
+        <div class="stat-value" id="heroStars">16.0K</div>
+        <div class="stat-trend up">▲ Framelink (Oct 2026)</div>
       </div>
       <div class="stat">
         <div class="stat-label">Most tools</div>
@@ -891,8 +891,8 @@
       </div>
       <div class="stat">
         <div class="stat-label">npm weekly downloads</div>
-        <div class="stat-value" id="heroNpm">105K</div>
-        <div class="stat-trend up">▲ 9× vs Mar 2026 (peak 198K)</div>
+        <div class="stat-value" id="heroNpm">55.6K</div>
+        <div class="stat-trend">▼ ~half of Jun 2026 (peak 198K Apr)</div>
       </div>
       <div class="stat">
         <div class="stat-label" data-i18n="hero.stat4label">First-party (write canvas)</div>
@@ -904,18 +904,50 @@
 </section>
 
 <!-- =========================================================
-     WHAT'S NEW (3 Oct 2026)
+     WHAT'S NEW (21 Oct 2026)
      ========================================================= -->
 <section id="whatsnew">
   <div class="container">
     <div class="section-eyebrow">Changelog</div>
-    <h2 class="section-title" data-i18n="whatsnew.title">มีอะไรใหม่ - รอบอัปเดต 3 ต.ค. 2026</h2>
+    <h2 class="section-title" data-i18n="whatsnew.title">มีอะไรใหม่ - รอบอัปเดต 21 ต.ค. 2026</h2>
     <p class="section-desc" data-i18n="whatsnew.desc">
-      เทียบกับรอบ 17 ส.ค. 2026 - ตัวเลข tool ของ Official / Console / Sunnyside ยึดจาก MCP ที่เชื่อมต่อจริง
-      ส่วน Framelink / ClaudeTalk ยึดจาก GitHub repo ต้นทาง (รอบนี้เช็คซ้ำเฉพาะ Official + Console + figma-cli)
+      เทียบกับรอบ 3 ต.ค. 2026 - รอบนี้เช็คซ้ำทุกตัว: Official (นับจาก connector จริง 21 ต.ค.), Console (upstream southleft/figma-console-mcp)
+      และ Framelink / ClaudeTalk / Sunnyside / figma-cli (GitHub + npm) พร้อมแก้ข้อมูลผิดของรอบก่อน
     </p>
     <div style="display:grid; gap:12px; margin-top:16px;">
       <div class="card" style="padding:16px 20px; border-color:oklch(0.6 0.18 250 / 0.5);">
+        <strong style="color:oklch(0.6 0.18 250);">⭐ Figma Official MCP: 40 → 42 tools - <code>generate_image</code> + <code>send_code_to_figma</code> (guide v2.2.126 → v2.2.163)</strong>
+        <p class="muted" style="margin:6px 0 0; font-size:14px;">
+          นับจาก remote connector ที่เชื่อมต่อจริง (21 ต.ค. 2026) ได้ <strong>42 tools</strong> เพิ่มมา 2 ตัว ตรงกับประกาศ Config India 15 ต.ค. ("Create code layers, edit specs, or generate images on the Figma canvas", faster performance, 20 partners ใหม่).
+        </p>
+        <p class="muted" style="margin:6px 0 0; font-size:14px;">
+          <strong><code>generate_image</code>:</strong> สร้างภาพ raster จาก prompt วางลงไฟล์ Design / FigJam / Slides โดยตรง (สร้าง frame ใหม่ หรือแทน image fill ของ node เดิมผ่าน <code>nodeId</code>); เลือก model ได้ 3 ตัว (<code>gemini-3.1-flash-lite-image</code> ค่าเริ่มต้น, <code>gemini-3.1-flash-image</code>, <code>gpt-image-2.5-sunburst</code>), สูงสุด 2048px;
+          <strong>กิน Figma AI credits</strong> ของแผนไฟล์ปลายทางทุกครั้ง. Console ไม่มี tool สร้างภาพ AI (ทำได้แค่ <code>figma_set_image_fill</code> ใส่ภาพที่มีอยู่แล้ว).
+        </p>
+        <p class="muted" style="margin:6px 0 0; font-size:14px;">
+          <strong><code>send_code_to_figma</code>:</strong> นำเข้าโปรเจกต์โค้ดในเครื่อง (archive .tgz/.zip) เข้า Figma Code (Make) หรือสร้าง <em>code layer</em> ใน Design file - ได้ prototype ที่รันได้ ไม่ใช่ layer แก้ไขได้ (กรณีนั้นใช้ <code>generate_figma_design</code> / <code>html_to_figma</code>).
+          flow สองขั้น: เรียกเพื่อขอ upload instructions → อัปโหลด archive → เรียกซ้ำพร้อม receipt ภายใน 1 ชม.; ต้องเช็ก <code>whoami.code_layers_enabled</code> ก่อน.
+        </p>
+        <p class="muted" style="margin:6px 0 0; font-size:14px;">
+          <strong>Skills ใหม่ (2):</strong> <code>figma-spec</code> (2.2.157, 15 ต.ค.) อ่าน/เขียน/คอมเมนต์ <em>Figma Specs</em> (เนื้อหา GFM ใต้ <code>SPEC_BLOCK</code> ผ่าน <code>figma.spec.*</code> ใน <code>use_figma</code>; ต้อง <code>whoami</code> ยืนยัน <code>specs_enabled</code>) และ <code>figma-code-workflows</code> (เลือกปลายทาง Design / Code layer / Make สำหรับ import).
+          guide repo ยังเพิ่ม plugin สำหรับ Antigravity (19 ต.ค.) และ <code>generate_image</code> guidance + asset handling ใน skills (5 และ 14 ต.ค.).
+          <em>ยังไม่ได้ทดสอบเรียก tool จริง</em> - ข้อมูลมาจาก schema ของ connector, guide repo และ release notes.
+        </p>
+      </div>
+      <div class="card" style="padding:16px 20px; border-color:oklch(0.62 0.2 145 / 0.5);">
+        <strong style="color:oklch(0.62 0.2 145);">Figma Console MCP: ไม่มี release ใหม่หลัง v1.40.9 (2 ต.ค.) - ยัง 121 tools</strong>
+        <p class="muted" style="margin:6px 0 0; font-size:14px;">
+          upstream (southleft) main ยังอยู่ที่ v1.40.9 (npm ล่าสุดเท่ากัน); fork ในเครื่อง package.json ระบุ 1.40.10 (ยังไม่ publish).
+          มี PR เปิดอยู่ 2 ตัวที่ยังไม่ merge: <strong>#139</strong> <code>figma_get_comments</code> แบบ threaded/compact + filter ตาม node/thread/since + paging (ของเดิมคืน ~97K ตัวอักษรบนไฟล์ 172 comments จนเกินลิมิต output) และ <strong>#138</strong> รายงานผล <code>figma_execute</code> ที่มาหลัง timeout. ยังไม่นับเป็นฟีเจอร์ที่ส่งมอบ.
+        </p>
+      </div>
+      <div class="card" style="padding:16px 20px; border-color:oklch(0.6 0.18 250 / 0.5);">
+        <strong style="color:oklch(0.6 0.18 250);">ภาพรวมฝั่ง Figma (ไม่ใช่ MCP โดยตรง)</strong>
+        <p class="muted" style="margin:6px 0 0; font-size:14px;">
+          6 ต.ค. Figma agent GA (guidelines ใน library, generative plugins GA, ใช้ AI credits); 15 ต.ค. Code layers + Specs (open beta), Code sources, Centralized design systems (preview); 30 ก.ย. Motion เพิ่ม custom animation styles ที่ agent ใช้ผ่าน MCP/Skills, audio, text animation, Lottie export. ที่มา: figma.com/release-notes.
+        </p>
+      </div>
+            <div class="card" style="padding:16px 20px; border-color:oklch(0.6 0.18 250 / 0.5);">
         <strong style="color:oklch(0.6 0.18 250);">⭐ Figma Slides: Official MCP ใส่ Presenter notes (speaker notes) ได้ - Console MCP ยังทำไม่ได้</strong>
         <p class="muted" style="margin:6px 0 0; font-size:14px;">
           ผ่าน <code>use_figma</code> + skill <code>/figma-use-slides</code>: อ่าน/เขียน property <code>slide.speakerNotes</code> บน <code>SlideNode</code> เป็น markdown string
@@ -1268,13 +1300,14 @@
         </p>
       </div>
       <div class="card" style="padding:16px 20px;">
-        <strong style="color:oklch(0.7 0.16 50);">Framelink · Claude Talk to Figma · Sunnyside - ไม่มีฟีเจอร์ใหม่ (re-check 4 ก.ค. 2026)</strong>
+        <strong style="color:oklch(0.7 0.16 50);">Framelink · Claude Talk to Figma · Sunnyside · figma-cli - เช็คซ้ำ 21 ต.ค. 2026 (แก้ข้อมูลผิดของรอบก่อน)</strong>
         <p class="muted" style="margin:6px 0 0; font-size:14px;" data-i18n="whatsnew.others">
-          เช็ค repo ต้นทางแล้ว ทั้ง 3 ตัวไม่มี release/tool ใหม่ตั้งแต่รอบก่อน:
-          Framelink ยัง <strong>v0.12.0 / 2 tools</strong> (stars ~14,984) ·
-          ClaudeTalk ยัง <strong>v1.0.0 / 93 tools</strong> (ไม่มี release ใหม่ตั้งแต่ เม.ย.) ·
-          Sunnyside ยัง <strong>v0.4.4 / 27 tools</strong> (commit ล่าสุด 0.4.4, ไม่มีของใหม่).
-          ของใหม่ทั้งหมดรอบนี้กระจุกที่ Figma Console MCP
+          <strong>Framelink: v0.12.0 → v0.13.2 (18 มิ.ย.) ยัง 2 tools</strong> - รอบ 4 ก.ค. เขียนว่า "ยัง v0.12.0" ซึ่งผิด (v0.13.x ออกก่อนหน้านั้นแล้ว).
+          v0.13.0: output ของ <code>get_figma_data</code> เป็น tree เป็นค่าเริ่มต้น + dedup style/subtree ลดขนาดลง ~49-64% (48.6-64.1%) (ไฟล์ใหญ่ 176 → 88 KB), รองรับ grid auto-layout, root node ส่งความกว้างแบบ contextual (responsive), outlined/inset stroke, bearer token ต่อ request บน HTTP; v0.13.1 ตัดชื่อ layer ซ้ำ/auto-name; v0.13.2 gradient fills เคารพ opacity (#399).
+          stars 16,033 · npm ~55.6K/สัปดาห์ (จาก ~105K ใน มิ.ย.). main ไม่มี commit ใหม่หลัง 24 มิ.ย. ·
+          <strong>ClaudeTalk</strong> ยัง <strong>v1.0.0 / 93 tools</strong> (ไม่มี release/commit ใหม่หลัง 18 เม.ย., stars 672) ·
+          <strong>Sunnyside</strong> ยัง <strong>27 tools</strong> แต่ version จริงใน <code>package.json</code> คือ <strong>0.4.2</strong> (รอบก่อนเขียน 0.4.4 ผิด); commit ล่าสุด 19 เม.ย. เขียน Dev Mode bridge ใหม่บน Streamable HTTP (<code>127.0.0.1:3845/mcp</code>) แก้ <code>check_figma_dev_connection</code> ที่รายงาน disconnected ตลอด, stars 40 ·
+          <strong>figma-cli</strong> ยัง <strong>v2.2.5</strong> (tag ล่าสุด) - มี fix ใหม่ยังไม่ปล่อย release (21 ต.ค.): เชื่อมต่อกับไฟล์ Figma Slides ได้และเคารพ <code>FIGMA_FILE</code> ก่อน daemon bind; npm <code>figma-ds-cli</code> ล่าสุด 2.2.1 (ตามหลัง GitHub tag).
         </p>
       </div>
     </div>
@@ -1509,12 +1542,12 @@
       sub: 'First-party · Figma + Anthropic',
       maintainer: 'Figma',
       logoColor: 'oklch(0.6 0.18 250)',
-      latestVersion: 'v2.2.126 (guide repo)',
-      lastUpdated: '2026-10-01',
+      latestVersion: 'v2.2.163 (guide repo)',
+      lastUpdated: '2026-10-20',
       stars: 2042,
       starsLabel: '~2,042 (guide repo)',
       npmWeekly: null,
-      tools: 40,
+      tools: 42,
       toolsList: [
         'get_design_context',
         'get_variable_defs',
@@ -1545,7 +1578,9 @@
         'weave_list_tools / weave_get_tool_inputs / weave_run_tool ✦',
         'weave_find_model / weave_run_model / weave_upload_asset ✦',
         'weave_get_tool_run_output / weave_get_model_run_output / weave_cancel_tool_run ✦',
-        'get_figma_skill ✦'
+        'get_figma_skill ✦',
+        'generate_image (AI image → canvas, กิน credits) ✦',
+        'send_code_to_figma (local project → Code layer / Make) ✦'
       ],
       planRequired: 'pro',
       planLabel: 'Starter (6 calls/mo) → Professional+ (Dev/Full seat)',
@@ -1607,7 +1642,7 @@
       bestFor_en: 'Teams on Professional+ who want first-party Code Connect + Write canvas',
       links: [
         { label: 'Developer Docs', url: 'https://developers.figma.com/docs/figma-mcp-server/' },
-        { label: 'Guide repo (server.json v2.2.126)', url: 'https://github.com/figma/mcp-server-guide/' },
+        { label: 'Guide repo (server.json v2.2.163)', url: 'https://github.com/figma/mcp-server-guide/' },
         { label: 'Plans & Permissions', url: 'https://developers.figma.com/docs/figma-mcp-server/plans-access-and-permissions/' },
         { label: 'Blog: 4 ways we use MCP (Slides/FigJam/Make)', url: 'https://www.figma.com/blog/4-ways-were-using-our-mcp-server-at-figma/' }
       ]
@@ -1620,11 +1655,11 @@
       sub: 'figma-developer-mcp · GLips',
       maintainer: 'Graham Lipsman',
       logoColor: 'oklch(0.7 0.16 50)',
-      latestVersion: 'v0.12.0 (Jun 2026)',
-      lastUpdated: '2026-06-11',
-      stars: 14984,
-      starsLabel: '~14,984',
-      npmWeekly: 105000,
+      latestVersion: 'v0.13.2 (Jun 2026)',
+      lastUpdated: '2026-06-24',
+      stars: 16033,
+      starsLabel: '~16,033',
+      npmWeekly: 55637,
       tools: 2,
       toolsList: ['get_figma_data', 'download_figma_images'],
       planRequired: 'free',
@@ -1657,13 +1692,13 @@
       pros: [
         'Token efficiency สูงสุด - compress ~90% ก่อนส่ง LLM',
         'รองรับทุก client: Cursor, Claude Code, VS Code, Zed, Codex, Antigravity',
-        '~105,000 npm weekly downloads (Jun 2026; peak ~198K เม.ย. แล้วนิ่งลง)',
+        '~55,600 npm weekly downloads (ต.ค. 2026; ~105K ใน มิ.ย., peak ~198K เม.ย.)',
         'Descriptive JSON ทำให้ AI ใช้ component เดิมในโปรเจกต์'
       ],
       pros_en: [
         'Highest token efficiency - compresses ~90% before sending to the LLM',
         'Works with every client: Cursor, Claude Code, VS Code, Zed, Codex, Antigravity',
-        '~105,000 npm weekly downloads (Jun 2026; peaked ~198K in Apr, now stabilized)',
+        '~55,600 npm weekly downloads (Oct 2026; ~105K in Jun, peak ~198K in Apr)',
         'Descriptive JSON helps the AI reuse existing project components'
       ],
       cons: [
@@ -1819,8 +1854,8 @@
       logoColor: 'oklch(0.65 0.2 25)',
       latestVersion: 'v1.0.0 (Apr 2026)',
       lastUpdated: '2026-06-11',
-      stars: 595,
-      starsLabel: '~595',
+      stars: 672,
+      starsLabel: '~672',
       npmWeekly: null,
       tools: 93,
       toolsList: [
@@ -1912,10 +1947,10 @@
       sub: 'tercumantanumut · Multi-framework fork',
       maintainer: 'Umut TAN (Sunnyside Software)',
       logoColor: 'oklch(0.78 0.15 95)',
-      latestVersion: 'Active (Jun 2026)',
-      lastUpdated: '2026-06-11',
-      stars: 35,
-      starsLabel: '~35',
+      latestVersion: 'v0.4.2 (package.json; last commit Apr 2026)',
+      lastUpdated: '2026-04-19',
+      stars: 40,
+      starsLabel: '~40',
       npmWeekly: null,
       tools: 27,
       toolsList: [
@@ -3117,7 +3152,7 @@
       'whatsnew.slots': "Five new tools in one release - <code>figma_create_slot</code>, <code>figma_get_slots</code>, <code>figma_append_to_slot</code>, <code>figma_reset_slot</code>, <code>figma_add_slot_property</code> - via the Desktop Bridge, built on Figma's newly-GA SlotNode Plugin API (closes issue #29 upstream). A slot is a pre-constrained placeholder inside a component/component-set: AI populates it with an instance/content and Figma auto-layout/resizing enforces the rule, no manual position math needed (includes an auto-snap fix so clones no longer land outside NONE-layout slots). Slot creation now works on variant components inside a COMPONENT_SET (GA lifted the old beta restriction), and renaming the node renames the linked slot property key directly. Live-validated against Figma on Jul 9, 2026.",
       'whatsnew.targetlock': "<code>figma_navigate</code> adds <code>lock: true</code> to pin the Figma file an agent is working in as the command target: plugin connections/reconnects and selection or page changes in other files cannot silently switch a write into the wrong file. This makes real parallel work safe: an agent can update a Design System in file A while a designer works in file B. Check <code>figma_list_open_files.targetLocked</code> before a write batch. The lock is opt-in and releases when the pinned file disconnects or navigates away, or when navigating to another file / passing <code>lock: false</code>; it adds no MCP tool and requires no Desktop Bridge re-import.",
       'whatsnew.console': "A big round - 4 minor releases (v1.32 → v1.34). <strong>One new tool:</strong> <code>figma_create_component_set</code> (v1.34) builds a component set from a variant-axes matrix (e.g. <code>{State:[default,hover,disabled] × Size:[sm,lg]}</code>) in a single call, replacing the old <code>figma_execute</code> + <code>combineAsVariants</code> pattern. <strong>Major features:</strong> (1) <em>full bidirectional token sync</em> - <code>figma_import_tokens</code> now applies the complete diff: creates missing collections/variables, writes real VARIABLE_ALIAS references, and deletes (gated behind <code>strategy:replace</code>), with per-item error isolation; (2) <em>DTCG 2025.10 dialect</em> on export/import for Style Dictionary v5+ (default stays legacy, byte-identical); (3) the v1.33 <em>connection overhaul</em> - <code>/health</code> auto-discovery, a version handshake (the plugin banners itself when stale), an honest status pill, and a CSWSH origin fix. Plus <code>figma_lint_design</code> split into <code>wcag</code> / <code>best-practice</code> groups (v1.32), cutting WCAG 1.4.12 false positives. <em>Re-import the plugin manifest.</em> Verified against the live connected MCP on Jul 4, 2026: Official 24 · Console 109 · Sunnyside 27.",
-      'whatsnew.others': 'Re-checked the upstream repos - all three unchanged since the last round: Framelink still <strong>v0.12.0 / 2 tools</strong> (stars ~14,984) · ClaudeTalk still <strong>v1.0.0 / 93 tools</strong> (no release since Apr) · Sunnyside still <strong>v0.4.4 / 27 tools</strong> (latest commit 0.4.4, nothing new). Every new capability this round is concentrated in Figma Console MCP.',
+      'whatsnew.others': 'Re-checked 21 Oct 2026 (corrects earlier rounds). <strong>Framelink: v0.12.0 → v0.13.2 (18 Jun), still 2 tools</strong> - the 4 Jul note saying "still v0.12.0" was wrong. v0.13.0: tree output by default + dedup cuts <code>get_figma_data</code> payloads ~49-64% (48.6-64.1%) (large file 176 → 88 KB), grid auto-layout, contextual root width, outlined/inset strokes, per-request bearer token over HTTP; v0.13.1 drops duplicate/auto-generated layer names; v0.13.2 gradient fills honor opacity (#399). Stars 16,033 · npm ~55.6K/week (was ~105K in Jun); no commits on main since 24 Jun. <strong>ClaudeTalk</strong> still <strong>v1.0.0 / 93 tools</strong> (nothing since 18 Apr, stars 672). <strong>Sunnyside</strong> still <strong>27 tools</strong>, but its real <code>package.json</code> version is <strong>0.4.2</strong> (earlier "0.4.4" was wrong); latest commit (19 Apr) rewrote the Dev Mode bridge on Streamable HTTP and fixed <code>check_figma_dev_connection</code> always reporting disconnected; stars 40. <strong>figma-cli</strong> still <strong>v2.2.5</strong> (latest tag) with an unreleased fix (21 Oct): connect to Figma Slides files and honor <code>FIGMA_FILE</code> before the daemon binds; npm <code>figma-ds-cli</code> latest is 2.2.1, behind the GitHub tag.',
       'compare.title': 'Filterable + sortable comparison table',
       'compare.desc': 'Filter by the Figma plan your team uses, write-back capability, and the view you care about. Click a column header to re-sort.',
       'filter.plan': 'Figma plan:',
