@@ -865,7 +865,7 @@
      ========================================================= -->
 <section class="hero" id="overview">
   <div class="container">
-    <div class="hero-eyebrow" data-i18n="hero.eyebrow"><span class="dot"></span> Updated 3 Oct 2026 · For BCIF Design Team</div>
+    <div class="hero-eyebrow" data-i18n="hero.eyebrow"><span class="dot"></span> Updated 31 Oct 2026 · For BCIF Design Team</div>
     <h1 data-i18n="hero.h1">เปรียบเทียบ Figma MCP Servers ปี 2026</h1>
     <p class="lead" data-i18n="hero.lead">
       วิเคราะห์เชิงลึก 5 Figma MCP servers และ 1 local Desktop CLI ครอบคลุม features, tools commands, update cadence,
@@ -886,8 +886,8 @@
       </div>
       <div class="stat">
         <div class="stat-label">Most tools</div>
-        <div class="stat-value">121+</div>
-        <div class="stat-trend">Figma Console MCP v1.40.9</div>
+        <div class="stat-value">130</div>
+        <div class="stat-trend">Figma Console MCP v1.46.0</div>
       </div>
       <div class="stat">
         <div class="stat-label">npm weekly downloads</div>
@@ -904,17 +904,58 @@
 </section>
 
 <!-- =========================================================
-     WHAT'S NEW (21 Oct 2026)
+     WHAT'S NEW (31 Oct 2026)
      ========================================================= -->
 <section id="whatsnew">
   <div class="container">
     <div class="section-eyebrow">Changelog</div>
-    <h2 class="section-title" data-i18n="whatsnew.title">มีอะไรใหม่ - รอบอัปเดต 21 ต.ค. 2026</h2>
+    <h2 class="section-title" data-i18n="whatsnew.title">มีอะไรใหม่ - รอบอัปเดต 31 ต.ค. 2026</h2>
     <p class="section-desc" data-i18n="whatsnew.desc">
-      เทียบกับรอบ 3 ต.ค. 2026 - รอบนี้เช็คซ้ำทุกตัว: Official (นับจาก connector จริง 21 ต.ค.), Console (upstream southleft/figma-console-mcp)
+      31 ต.ค.: เพิ่ม Figma Console MCP v1.45.0 - v1.46.0 และเช็ค Figma Official MCP ซ้ำ (2 card แรก). ส่วนที่เหลือมาจากรอบ 21 ต.ค. ซึ่งเทียบกับรอบ 3 ต.ค. 2026 และเช็คซ้ำทุกตัว: Official (นับจาก connector จริง 21 ต.ค.), Console (upstream southleft/figma-console-mcp)
       และ Framelink / ClaudeTalk / Sunnyside / figma-cli (GitHub + npm) พร้อมแก้ข้อมูลผิดของรอบก่อน
     </p>
     <div style="display:grid; gap:12px; margin-top:16px;">
+      <div class="card" style="padding:16px 20px; border-color:oklch(0.62 0.2 145 / 0.5);">
+        <strong style="color:oklch(0.62 0.2 145);">⭐ อัปเดต 31 ต.ค.: Figma Console MCP v1.45.0 → v1.46.0 (28-29 ต.ค. 2026) - Motion, Shaders, Layout · 130 tools (Local)</strong>
+        <p class="muted" style="margin:6px 0 0; font-size:14px;">
+          ทั้งหมดสร้างบน Figma Plugin API Updates 130–141 และเป็น server-only <strong>ไม่ต้อง re-import plugin</strong>. fork <code>@mp3wizard/figma-console-mcp</code> publish เป็น v1.46.1 แล้ว (31 ต.ค.).
+        </p>
+        <p class="muted" style="margin:6px 0 0; font-size:14px;">
+          <strong>v1.45.0 - Motion tools (5):</strong> <code>figma_get_animations</code> อ่าน animation style, keyframe track และ timeline ของ layer (พร้อม CSS easing และ token binding);
+          <code>figma_apply_animation</code> ใส่ animation ด้วย preset, custom style หรือ keyframe เอง (bind easing กับ EASING variable และ duration กับ TIMING variable ได้);
+          <code>figma_remove_animation</code>; <code>figma_manage_animation_styles</code> จัดการ custom animation style; <code>figma_export_animation</code> export เป็น MP4 / GIF / WebM
+          (Local เขียนไฟล์ ไม่ทับไฟล์เดิมถ้าไม่ใส่ <code>overwrite: true</code>; Cloud คืน base64 ไม่เกิน 5 MB).
+          เพิ่ม <code>figma_get_code_layers</code> หา code layer ในหน้า/ไฟล์ (อ่านได้แค่ตำแหน่ง ขนาด และ dev resource เพราะ API ไม่เปิด source ให้ การสร้าง/แก้ยังต้องใช้ Official MCP).
+        </p>
+        <p class="muted" style="margin:6px 0 0; font-size:14px;">
+          <strong>Motion tokens:</strong> <code>figma_import_tokens</code> สร้าง/อัปเดต TIMING และ EASING variable จาก DTCG <code>duration</code> / <code>cubicBezier</code> ได้แล้ว (เดิมข้าม);
+          tool สร้าง variable ทั้งชุดรับค่าเช่น <code>"300ms"</code>, <code>cubic-bezier(...)</code>, <code>spring()</code>. แก้ export easing ให้อ่าน shape ใหม่ของ Figma (ส.ค. 2026) และปัดเศษ float32 ไม่ให้ re-import เห็น diff ไม่จบ.
+        </p>
+        <p class="muted" style="margin:6px 0 0; font-size:14px;">
+          <strong>v1.45.1:</strong> <code>figma_get_code_layers</code> ไม่ค้างแล้วเมื่อไฟล์อยู่ใน window เบื้องหลัง (เดิมรอ timeout 2 นาที ตอนนี้ lookup ละ 3 วินาทีแล้วคืน <code>linksUnavailable: true</code>) และแก้ docs ของ tool ให้ตรงกับ parameter จริง.
+        </p>
+        <p class="muted" style="margin:6px 0 0; font-size:14px;">
+          <strong>v1.46.0 - Shaders + Layout + สี/ตัวอักษร:</strong> <code>figma_list_shaders</code> / <code>figma_apply_shader</code> ใส่หรือแก้ shader บน fill/stroke/effect โดยตั้ง property ด้วยชื่อ (เช่น <code>{turbulence: 40}</code>) bind variable ได้ -
+          ฝั่ง Console ใช้ shader ที่มีอยู่ ส่วน Official MCP เขียน shader ใหม่ได้ (<code>create_shader</code>);
+          <code>figma_set_layout</code> ตั้ง auto layout หรือ grid ในคำสั่งเดียว (grid track แบบ CSS <code>"240px 1fr 1fr"</code>, <code>repeat(3, 1fr)</code>, span, <code>SPACE_EVENLY</code>) ไม่ต้องพึ่ง <code>figma_execute</code>;
+          <code>figma_set_fills</code> / <code>figma_set_strokes</code> รับสี CSS (<code>oklch()</code>, <code>lab()</code>, <code>color(display-p3 …)</code>, <code>hsl()</code>) และคง color space OKLCH/P3;
+          <code>figma_set_text</code> ตั้ง <code>textWrapStyle</code> (<code>BALANCE</code> / <code>PRETTY</code>) และแกน variable font (<code>fontVariations: {wght: 550}</code>) ได้โดยไม่ต้องส่ง text ใหม่.
+        </p>
+      </div>
+      <div class="card" style="padding:16px 20px; border-color:oklch(0.6 0.18 250 / 0.5);">
+        <strong style="color:oklch(0.6 0.18 250);">⭐ อัปเดต 31 ต.ค.: Figma Official MCP ยัง 42 tools - มี <code>create_session</code>, guide v2.2.163 → v2.2.174 (28 ต.ค.)</strong>
+        <p class="muted" style="margin:6px 0 0; font-size:14px;">
+          นับจาก remote connector ที่เชื่อมต่อจริง (31 ต.ค. 2026) ได้ 42 tools เท่าเดิม แต่รายชื่อเปลี่ยน: มี <strong><code>create_session</code></strong> (ไม่อยู่ในรายการรอบ 21 ต.ค.) และไม่เห็น <code>list_file_components_for_code_connect</code> แล้ว (ไม่มีใน guide repo ด้วย).
+          <code>create_session</code> รับ <code>fileKey</code> + <code>description</code> และให้เรียก<strong>ก่อน</strong> tool ที่อ่าน/เขียนไฟล์ทุกตัว (รวม <code>search_design_system</code>, <code>get_libraries</code>, <code>use_figma</code>; ถ้าต้องการไฟล์ใหม่ให้ <code>create_new_file</code> ก่อน) แล้วส่ง <code>sessionId</code> ที่ได้ไปทุก call ของงานนั้น รวมถึงงานข้ามไฟล์.
+        </p>
+        <p class="muted" style="margin:6px 0 0; font-size:14px;">
+          <strong>Skills v2.2.174:</strong> Code Connect แยก error ละเอียดขึ้น (<code>CODE_CONNECT_COMPONENT_NOT_PUBLISHED</code> / <code>_UNPUBLISHED</code> / <code>_EXTERNAL_LIBRARY_COMPONENT</code> / <code>_NOT_A_COMPONENT</code> / <code>_NODE_NOT_FOUND</code> แทน <code>NO_LIBRARY_FOUND</code>) พร้อมกฎว่า error ไหนห้าม retry;
+          <code>figma-spec</code> เลิกใช้ <code>whoami</code> เช็ก <code>specs_enabled</code> แล้วเปลี่ยนเป็นเช็กว่ามี <code>figma.spec</code> ใน <code>use_figma</code> หรือไม่;
+          <code>figma-use</code> เพิ่ม 3 กฎสำหรับการอ่านขนาดใหญ่ (ห้าม map <code>componentPropertyDefinitions</code> / <code>valuesByMode</code> ทั้ง collection, อ่านกว้างให้คืนแค่ id/name/type, วัดขนาดเป็น bytes ก่อน return);
+          <code>figma-implement-motion</code> แก้การซ้อน <code>transformTemplate</code>.
+          <em>ยังไม่ได้ทดสอบเรียก tool จริง</em> - ข้อมูลจาก tool list ของ connector และ commit ใน guide repo.
+        </p>
+      </div>
       <div class="card" style="padding:16px 20px; border-color:oklch(0.6 0.18 250 / 0.5);">
         <strong style="color:oklch(0.6 0.18 250);">⭐ Figma Official MCP: 40 → 42 tools - <code>generate_image</code> + <code>send_code_to_figma</code> (guide v2.2.126 → v2.2.163)</strong>
         <p class="muted" style="margin:6px 0 0; font-size:14px;">
@@ -1542,8 +1583,8 @@
       sub: 'First-party · Figma + Anthropic',
       maintainer: 'Figma',
       logoColor: 'oklch(0.6 0.18 250)',
-      latestVersion: 'v2.2.163 (guide repo)',
-      lastUpdated: '2026-10-20',
+      latestVersion: 'v2.2.174 (guide repo)',
+      lastUpdated: '2026-10-28',
       stars: 2042,
       starsLabel: '~2,042 (guide repo)',
       npmWeekly: null,
@@ -1554,7 +1595,7 @@
         'get_code_connect_map',
         'get_code_connect_suggestions ✦',
         'get_context_for_code_connect ✦',
-        'list_file_components_for_code_connect ✦',
+        'create_session ✦',
         'get_screenshot',
         'get_metadata',
         'get_figjam',
@@ -1607,7 +1648,7 @@
       ],
       community: 'Big & official',
       pros: [
-        'Code Connect ผูก components ↔ codebase ได้ (+ list_file_components_for_code_connect ดึง component ในไฟล์มา map)',
+        'Code Connect ผูก components ↔ codebase ได้ (+ get_code_connect_suggestions / send_code_connect_mappings)',
         'Write to Canvas (use_figma) ขยายข้าม surface - รองรับ Figma Design + FigJam + Slides (มิ.ย. 2026)',
         'Make + MCP integration - ดึง context จาก Make project (MCP resources capability) มา extend prototype เป็น production code (คนละทางกับ use_figma)',
         'Motion-to-code (get_motion_context) + export MP4 (export_video) + shader สร้าง/แก้ได้ (create/update_shader) - ไม่มีใน server อื่น',
@@ -1617,7 +1658,7 @@
         'รองรับ Mermaid → FigJam diagram generation · Setup ผ่าน OAuth ใน 5 นาที'
       ],
       pros_en: [
-        'Code Connect links components ↔ codebase (+ list_file_components_for_code_connect pulls a file’s components to map)',
+        'Code Connect links components ↔ codebase (+ get_code_connect_suggestions / send_code_connect_mappings)',
         'Write to Canvas (use_figma) spans surfaces - supports Figma Design + FigJam + Slides (Jun 2026)',
         'Make + MCP integration - fetch context from a Make project (MCP resources capability) to extend prototypes into production code (distinct from use_figma)',
         'Motion-to-code (get_motion_context) + MP4 export (export_video) + shaders you can create/edit (create/update_shader) - unique to Official',
@@ -1731,13 +1772,17 @@
       sub: 'southleft · Plugin debugging + DS audit',
       maintainer: 'TJ Pitre / SouthLeft',
       logoColor: 'oklch(0.62 0.2 145)',
-      latestVersion: 'v1.40.9 (Oct 2026)',
-      lastUpdated: '2026-10-02',
+      latestVersion: 'v1.46.0 (Oct 2026)',
+      lastUpdated: '2026-10-29',
       stars: 1700,
       starsLabel: '~1,700',
       npmWeekly: null,
-      tools: 121,
+      tools: 130,
       toolsList: [
+        'figma_apply_animation',
+        'figma_export_animation',
+        'figma_apply_shader',
+        'figma_set_layout',
         'figma_get_console_logs',
         'figma_watch_console',
         'figma_execute_across_files',
@@ -1801,7 +1846,7 @@
       community: 'กำลังโต - design system practitioners แนะนำเยอะ',
       community_en: 'Growing - widely recommended by design-system practitioners',
       pros: [
-        '121 tools ครอบคลุมที่สุด (Local Mode, นับจาก repo v1.40.9 ต.ค. 2026; Cloud 96)',
+        '130 tools ครอบคลุมที่สุด (Local Mode, นับจาก repo v1.46.0 ต.ค. 2026; Cloud 102)',
         'Target lock (v1.36): figma_navigate(lock:true) pin command target ต่อไฟล์ ป้องกัน multi-file parallel work เขียนผิดไฟล์; ตรวจ guard ได้จาก targetLocked',
         'Figma Slots API (v1.35): 5 tool ใหม่ - สร้าง/populate/reset slot placeholder ใน component ผ่าน GA SlotNode, auto-layout จัดตำแหน่งให้เอง',
         'Full bidirectional token sync (v1.34): import apply diff เต็ม - create collection/variable + alias re-target + delete (replace-gated) + DTCG 2025.10',
@@ -1813,7 +1858,7 @@
         'Version tools จัดการ rate limit ดีสุดในกลุ่ม: 429 retry ×3 + honor Retry-After (cap 30s) + snapshot cache LRU 50; blame ใช้ binary search ~log2(N) calls ไม่ยิงทุก version'
       ],
       pros_en: [
-        '121 tools - most comprehensive (Local Mode, counted from repo v1.40.9, Oct 2026; Cloud 96)',
+        '130 tools - most comprehensive (Local Mode, counted from repo v1.46.0, Oct 2026; Cloud 102)',
         'Target lock (v1.36): figma_navigate(lock:true) pins the per-file command target, preventing writes landing in the wrong file during multi-file parallel work; verify with targetLocked',
         'Figma Slots API (v1.35): 5 new tools - create/populate/reset slot placeholders inside a component via the GA SlotNode API, auto-layout handles positioning',
         'Full bidirectional token sync (v1.34): import applies the complete diff - create collections/variables + alias re-target + replace-gated delete + DTCG 2025.10 dialect',
@@ -2490,7 +2535,7 @@
           { label: 'Code connect suggestions',    since:'2026-05', desc:'แนะนำว่า component Figma ควรผูกกับไฟล์ code ไหน', eg:'AI เดาว่า Card น่าจะ map กับ Card.tsx', official:['get_code_connect_suggestions'], framelink:[], console:[], claudetalk:[], sunnyside:[], figmacli:[] },
           { label: 'Context for code connect',    since:'2026-05', desc:'ดึง context ที่จำเป็นก่อนทำ Code Connect mapping', eg:'ดึง prop/variant ของ component ไปช่วยเขียน mapping', official:['get_context_for_code_connect'], framelink:[], console:[], claudetalk:[], sunnyside:[], figmacli:[] },
           { label: 'Add code connect map',        since:'2026-05', desc:'เพิ่ม mapping ใหม่ระหว่าง component Figma กับ code', eg:'ผูก Input ใน Figma เข้ากับ Input.tsx ใหม่', official:['add_code_connect_map'],         framelink:[], console:[], claudetalk:[], sunnyside:[], figmacli:[] },
-          { label: 'List file components (for mapping)', since:'2026-07', desc:'ดึงรายการ component ทั้งหมดในไฟล์ Figma ออกมาเพื่อเลือกทำ Code Connect mapping', eg:'list ทุก component ในไฟล์ design system แล้วไล่ map เข้ากับ code', official:['list_file_components_for_code_connect'], framelink:[], console:[], claudetalk:[], sunnyside:[], figmacli:[] },
+          { label: 'List file components (for mapping)', since:'2026-07', desc:'ดึงรายการ component ทั้งหมดในไฟล์ Figma ออกมาเพื่อเลือกทำ Code Connect mapping (list_file_components_for_code_connect ไม่เห็นใน Official connector แล้ว ณ 31 ต.ค. 2026)', eg:'list ทุก component ในไฟล์ design system แล้วไล่ map เข้ากับ code', official:[], framelink:[], console:[], claudetalk:[], sunnyside:[], figmacli:[] },
         ]},
         { cat: 'Collaboration', features: [
           { label: 'Post / get / delete comments', desc:'อ่าน เขียน หรือลบ comment บนไฟล์', eg:'โพสต์ comment ฝาก dev ว่าปุ่มนี้ต้องลิงก์ไปหน้าไหน', official:[], framelink:[], console:['figma_post_comment','figma_get_comments','figma_delete_comment'], claudetalk:[], sunnyside:[], figmacli:[] },
@@ -3139,13 +3184,13 @@
   // ── i18n: language toggle (static chrome + matrix labels) ──────────
   (function initLang() {
     var I18N_EN = {
-      'hero.eyebrow': '<span class="dot"></span> Updated 3 Oct 2026 · For BCIF Design Team',
+      'hero.eyebrow': '<span class="dot"></span> Updated 31 Oct 2026 · For BCIF Design Team',
       'hero.h1': 'Compare Figma MCP Servers 2026',
       'hero.lead': 'In-depth analysis of 5 Figma MCP servers and 1 local Desktop CLI - covering features, tool commands, update cadence, community feedback, design-system compatibility and DesignOps workflow. Built to help the BCIF team pick the right stack.',
       'hero.stat4label': 'First-party (write canvas beta)',
       'hero.stat4trend': 'Figma Official shipped use_figma',
-      'whatsnew.title': "What's new - update of Oct 3, 2026",
-      'whatsnew.desc': 'Compared against the Aug 17, 2026 snapshot - tool counts for Official / Console / Sunnyside are taken from the live connected MCPs; Framelink / ClaudeTalk from their GitHub repos (this round re-checked Official + Console + figma-cli only).',
+      'whatsnew.title': "What's new - update of Oct 31, 2026",
+      'whatsnew.desc': 'Oct 31: added Figma Console MCP v1.45.0 - v1.46.0 (motion, shaders, layout; 130 tools) and re-checked Figma Official MCP (still 42 tools, new create_session, skills v2.2.174). Earlier rounds: compared against the Aug 17, 2026 snapshot - tool counts for Official / Console / Sunnyside are taken from the live connected MCPs; Framelink / ClaudeTalk from their GitHub repos (this round re-checked Official + Console + figma-cli only).',
       'whatsnew.motion': 'Six new tools (verified against the live connected MCP on Jun 17, 2026) that <strong>no other server in the table can do</strong>: <code>get_motion_context</code> - pull a node’s keyframe/easing data and pre-compute it into CSS <code>@keyframes</code> + motion.dev snippets (use after <code>get_design_context</code> for motion-aware code gen); <code>export_video</code> - render a timeline node to MP4 server-side, async (presigned URL, poll via jobId); and a 4-tool shader library - <code>list/get_shader_effects</code> (post-effects sampling a raster) + <code>list/get_shader_fills</code> (generate pixels directly), reading source from the account library. This moves Official from pure design-to-code to also covering <strong>motion + video + shader</strong>.',
       'whatsnew.slides': 'Per the <a href="https://www.figma.com/blog/4-ways-were-using-our-mcp-server-at-figma/" target="_blank" rel="noopener">Figma blog (Jun 16, 2026)</a>, the MCP server now works across <strong>Figma Slides, FigJam, Figma Make, and the Figma agent</strong> via the <code>use_figma</code> tool plus the new <code>/figma-use-slides</code> skill - you can create or refresh decks from a prompt (e.g. "update my AI deck, pull from Slack/Drive/blog"), with custom-font support (renders your uploaded typefaces, not web-safe approximations). The Slides → Write tab now shows <code>use_figma</code> in the Official column. <em>Note:</em> the <code>tools-and-prompts</code> docs page does not yet list Slides under <code>use_figma</code>’s supported file types - capability shipped ahead of the docs.',
       'whatsnew.official': 'Added <code>download_assets</code> - batch-download assets (images/icons) from a Figma file. Closes the gap where only inbound <code>upload_assets</code> existed; assets now flow both ways - directly useful for design-to-code handoff when pulling icon sets / illustrations into a repo.',
