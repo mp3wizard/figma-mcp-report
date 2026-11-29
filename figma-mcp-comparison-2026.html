@@ -865,7 +865,7 @@
      ========================================================= -->
 <section class="hero" id="overview">
   <div class="container">
-    <div class="hero-eyebrow" data-i18n="hero.eyebrow"><span class="dot"></span> Updated 31 Oct 2026 · For BCIF Design Team</div>
+    <div class="hero-eyebrow" data-i18n="hero.eyebrow"><span class="dot"></span> Updated 29 Nov 2026 · For BCIF Design Team</div>
     <h1 data-i18n="hero.h1">เปรียบเทียบ Figma MCP Servers ปี 2026</h1>
     <p class="lead" data-i18n="hero.lead">
       วิเคราะห์เชิงลึก 5 Figma MCP servers และ 1 local Desktop CLI ครอบคลุม features, tools commands, update cadence,
@@ -886,8 +886,8 @@
       </div>
       <div class="stat">
         <div class="stat-label">Most tools</div>
-        <div class="stat-value">130</div>
-        <div class="stat-trend">Figma Console MCP v1.46.0</div>
+        <div class="stat-value">158</div>
+        <div class="stat-trend">Figma Console MCP v2.3.1</div>
       </div>
       <div class="stat">
         <div class="stat-label">npm weekly downloads</div>
@@ -904,17 +904,58 @@
 </section>
 
 <!-- =========================================================
-     WHAT'S NEW (31 Oct 2026)
+     WHAT'S NEW (29 Nov 2026)
      ========================================================= -->
 <section id="whatsnew">
   <div class="container">
     <div class="section-eyebrow">Changelog</div>
-    <h2 class="section-title" data-i18n="whatsnew.title">มีอะไรใหม่ - รอบอัปเดต 31 ต.ค. 2026</h2>
+    <h2 class="section-title" data-i18n="whatsnew.title">มีอะไรใหม่ - รอบอัปเดต 29 พ.ย. 2026</h2>
     <p class="section-desc" data-i18n="whatsnew.desc">
-      31 ต.ค.: เพิ่ม Figma Console MCP v1.45.0 - v1.46.0 และเช็ค Figma Official MCP ซ้ำ (2 card แรก). ส่วนที่เหลือมาจากรอบ 21 ต.ค. ซึ่งเทียบกับรอบ 3 ต.ค. 2026 และเช็คซ้ำทุกตัว: Official (นับจาก connector จริง 21 ต.ค.), Console (upstream southleft/figma-console-mcp)
+      29 พ.ย.: เพิ่ม Figma Console MCP v2.0.0 - v2.3.1 (158 tools) และ Figma Official MCP 42 → 50 tools (2 card แรก). card 31 ต.ค. อยู่ถัดไป ส่วนที่เหลือมาจากรอบ 21 ต.ค. ซึ่งเทียบกับรอบ 3 ต.ค. 2026 และเช็คซ้ำทุกตัว: Official (นับจาก connector จริง 21 ต.ค.), Console (upstream southleft/figma-console-mcp)
       และ Framelink / ClaudeTalk / Sunnyside / figma-cli (GitHub + npm) พร้อมแก้ข้อมูลผิดของรอบก่อน
     </p>
     <div style="display:grid; gap:12px; margin-top:16px;">
+      <div class="card" style="padding:16px 20px; border-color:oklch(0.62 0.2 145 / 0.5);">
+        <strong style="color:oklch(0.62 0.2 145);">⭐ อัปเดต 29 พ.ย.: Figma Console MCP v1.46.0 → v2.3.1 (26-28 พ.ย. 2026) - toolsets, DS adherence, assets, diagrams, Code Connect, web import · 158 tools (Local) / 124 (Cloud)</strong>
+        <p class="muted" style="margin:6px 0 0; font-size:14px;">
+          <strong>v2.0.0 (major):</strong> ย้ายไป MCP SDK v2 และโหลด tool เป็น <em>toolsets</em> (Local Mode): เห็นแค่ core set ก่อน ส่วน <code>variables</code> / <code>components</code> / <code>parity</code> / <code>docs</code> / <code>debug</code> / <code>motion</code> / <code>figjam</code> / <code>slides</code> ฯลฯ เปิดด้วย <code>figma_enable_toolsets</code> (<code>figma_call</code> รันได้เฉพาะ tool ที่ไม่ลบ/ทับข้อมูลใน toolset ที่เปิดแล้ว) - tool definition ลดจาก ~59,600 เหลือ ~9,200 tokens ต่อข้อความ (~85%).
+          สคริปต์ที่เรียก tool นอก core ตรงๆ จะได้ error <code>Tool &lt;name&gt; disabled</code> แก้ด้วย <code>FIGMA_TOOLSETS=all</code>. เพิ่ม skills ผ่าน MCP (7 ตัว), MCP Tasks สำหรับ tool ที่ช้า, ขอยืนยันก่อนลบ/แทนที่ข้อมูล.
+          <strong>Design-system adherence:</strong> <code>figma_resolve_components</code> จับคู่ความต้องการ UI กับ component จริง (matched / possible / gap พร้อม <code>GAP:</code> note), <code>figma_audit_adherence</code> ตรวจ frame ที่สร้างว่ามีของ hand-built หรือค่าไม่ผูก token, <code>figma_audit_code_adherence</code> ตรวจแบบเดียวกันฝั่งโค้ด, <code>figma_check_library_parity</code> เทียบ library Figma กับ code library, <code>figma_bind_tokens</code> ผูก spacing/radius/typography กับ variable ที่มีอยู่ (ไม่สร้าง token ใหม่).
+          tool ใหม่อื่น: <code>figma_manage_dev_resources</code>, <code>figma_find_usages</code>, <code>figma_get_library_analytics</code> และ <code>figma_extend_library_collection</code> (สองตัวหลังต้อง Enterprise).
+        </p>
+        <p class="muted" style="margin:6px 0 0; font-size:14px;">
+          <strong>v2.1.x:</strong> <code>figma_reset_variable_override</code> (Enterprise); write tool ไม่รายงาน success แล้วเมื่อ Figma ปฏิเสธคำสั่ง; ลด WCAG false positive ใน <code>figma_lint_design</code> (focus ring บน child layer, "tab" ไม่ match "table", ข้าม disabled state); token export เขียน gradient เป็น CSS <code>linear-gradient()</code>; <code>npm audit --omit=dev</code> = 0. v2.1.1 / v2.1.2 / v2.0.0 ต้อง <strong>re-import Desktop Bridge plugin</strong>.
+        </p>
+        <p class="muted" style="margin:6px 0 0; font-size:14px;">
+          <strong>v2.2.0 - assets (toolset ใหม่ <code>assets</code>):</strong> <code>figma_import_svg</code> นำเข้า SVG เป็น vector / icon component / variant set จากชื่อไฟล์ (เช่น <code>24/outline/arrow-left.svg</code> → set ที่มี Size + Style), ผูกสีกับ COLOR variable, import ซ้ำแล้วอัปเดต component เดิมโดยคง instance override (เมื่อโครง layer ไม่เปลี่ยน), SVG ทุกไฟล์ผ่าน sanitizer;
+          <code>figma_import_image</code> (PNG/JPEG/GIF ไม่เกิน 8 MB); <code>figma_export_assets</code> export PNG/JPG/SVG/PDF, ดึง icon ในหน้าออกเป็น SVG แยกไฟล์, ดึงภาพต้นฉบับ, ทำ SVG แบบ <code>currentColor</code>. ไม่กิน AI credits.
+        </p>
+        <p class="muted" style="margin:6px 0 0; font-size:14px;">
+          <strong>v2.3.0 - 10 tool ใหม่:</strong> <code>figjam_generate_diagram</code> / <code>figjam_replace_diagram</code> / <code>figjam_read_diagram</code> วาด Mermaid (flowchart, state, sequence, ER, gantt, architecture) หรือ JSON graph เป็น shape FigJam จริง, redraw ในที่เดิมโดยเก็บของที่คนเพิ่มไว้, และแปลงบอร์ดที่วาดมือกลับเป็น Mermaid;
+          Code Connect: <code>figma_generate_code_connect</code> เขียนไฟล์ <code>.figma.ts</code> จาก property จริงของ component และ props ในโค้ด (React, Web Components; ไฟล์ SwiftUI / Compose ที่มีอยู่ audit ได้แค่ระดับ URL), <code>figma_get_code_connect_map</code>, <code>figma_audit_code_connect</code> หา drift (ใช้ gate CI ได้) และ Local Mode มี <code>figma_preview_code_connect</code> / <code>figma_publish_code_connect</code> / <code>figma_unpublish_code_connect</code> ผ่าน CLI ทางการ;
+          <code>figma_import_html</code> render URL / localhost (Local Mode) / HTML string ใน Chrome แล้วสร้างเป็น frame (ใส่ auto layout เฉพาะส่วนที่จำลองแล้วตรงกับที่ render) ผูก variable / text style ที่ค่าตรงกัน (Cloud ใช้ Cloudflare Browser Rendering). dependency ใหม่ <code>@dagrejs/dagre</code> 3.1.4.
+        </p>
+        <p class="muted" style="margin:6px 0 0; font-size:14px;">
+          <strong>v2.3.1 + main (ยังไม่ release):</strong> ทุก call ไป team library มี timeout (เดิมค้างได้ไม่จบ); ใน FigJam/Slides tool library บอกตรงๆ ว่าไฟล์ไม่มี variable และ <code>figma_list_open_files</code> บอก <code>editorType</code> ของแต่ละไฟล์.
+          fork <code>@mp3wizard/figma-console-mcp</code> v2.2.0 = upstream v2.1.2 + bump version (ยังไม่มี assets toolset ของ upstream v2.2.0 และ v2.3.x). upstream ระบุว่า Code Connect preview/publish/unpublish และ Cloud Mode ไม่ได้ทดสอบ live. <em>ข้อมูลจาก CHANGELOG + commit ของ upstream ยังไม่ได้ลองเรียก tool ใหม่จริง</em>.
+        </p>
+      </div>
+      <div class="card" style="padding:16px 20px; border-color:oklch(0.6 0.18 250 / 0.5);">
+        <strong style="color:oklch(0.6 0.18 250);">⭐ อัปเดต 29 พ.ย.: Figma Official MCP 42 → 50 tools - <code>get_comments</code>, <code>create_branch</code>, <code>generate_vector_illustration</code>, Weave +5 (skills v2.2.174 → v2.2.239)</strong>
+        <p class="muted" style="margin:6px 0 0; font-size:14px;">
+          นับจาก remote connector ที่เชื่อมต่อจริง (29 พ.ย. 2026) ได้ <strong>50 tools</strong>, ไม่มีตัวไหนหายไป. ของใหม่ 8 ตัว:
+          <strong><code>get_comments</code></strong> อ่าน comment ใน Design / FigJam / Slides / Make พร้อม filter (page, node, thread, ผู้ใช้, @mention, resolved, unread) และแบ่งหน้า (สูงสุด 50) - อ่านอย่างเดียว ยังโพสต์/ลบไม่ได้ (Console ทำได้ครบ);
+          <strong><code>create_branch</code></strong> สร้าง branch จากไฟล์ Design หลัก (เฉพาะแผน Organization / Enterprise);
+          <strong><code>generate_vector_illustration</code></strong> สร้าง icon / logo / illustration จาก prompt เป็น vector ที่แก้ได้ (<code>kind: icon | illustration</code>) <strong>กิน Figma AI credits</strong>;
+          Weave อีก 5 ตัว: <code>weave_build_workflow</code> สร้าง/แก้ graph ของ workflow, <code>weave_get_node_catalog</code>, <code>weave_get_workflow</code>, <code>weave_search_workspace</code>, <code>weave_request_report</code> (รายงาน credit usage) - <em>รัน</em> workflow ผ่าน MCP ยังไม่ได้ ต้องสร้าง tool ใน editor ก่อน.
+        </p>
+        <p class="muted" style="margin:6px 0 0; font-size:14px;">
+          <strong>Skills v2.2.239 (24 พ.ย.):</strong> skill ใหม่ <code>figma-3d-transforms</code> (perspective, tilt, isometric, card flip, parallax) และ <code>figma-weave-workflows</code> (กฎสร้าง Weave DAG);
+          <code>figma-code-workflows</code> ให้ <code>send_code_to_figma</code> รับโค้ดได้ 3 ทาง: <code>github</code> (ลิงก์ repo แล้ว pull อัปเดตได้), <code>git</code> (push ไป remote ชั่วคราวของ Figma), <code>upload</code> (archive) และรองรับ publish ขึ้น Gallery;
+          <code>figma-use-figjam</code> บอกว่า FigJam มีหลาย page ได้แล้ว (สร้าง/duplicate page ผ่าน <code>use_figma</code>). ยังมีชุด <code>skills-figquery</code> คู่ขนาน.
+          <em>ยังไม่ได้ทดสอบเรียก tool ใหม่จริง</em> - ข้อมูลจาก schema ของ connector และ commit ใน guide repo.
+        </p>
+      </div>
       <div class="card" style="padding:16px 20px; border-color:oklch(0.62 0.2 145 / 0.5);">
         <strong style="color:oklch(0.62 0.2 145);">⭐ อัปเดต 31 ต.ค.: Figma Console MCP v1.45.0 → v1.46.0 (28-29 ต.ค. 2026) - Motion, Shaders, Layout · 130 tools (Local)</strong>
         <p class="muted" style="margin:6px 0 0; font-size:14px;">
@@ -1583,12 +1624,12 @@
       sub: 'First-party · Figma + Anthropic',
       maintainer: 'Figma',
       logoColor: 'oklch(0.6 0.18 250)',
-      latestVersion: 'v2.2.174 (guide repo)',
-      lastUpdated: '2026-10-28',
-      stars: 2042,
-      starsLabel: '~2,042 (guide repo)',
+      latestVersion: 'v2.2.239 (guide repo)',
+      lastUpdated: '2026-11-24',
+      stars: 2245,
+      starsLabel: '~2,245 (guide repo)',
       npmWeekly: null,
-      tools: 42,
+      tools: 50,
       toolsList: [
         'get_design_context',
         'get_variable_defs',
@@ -1599,6 +1640,8 @@
         'get_screenshot',
         'get_metadata',
         'get_figjam',
+        'get_comments (filter + paging, read-only) ✦',
+        'create_branch (Org / Enterprise) ✦',
         'get_libraries ✦',
         'search_design_system ✦',
         'use_figma (write canvas: Design · FigJam · Slides + speaker notes ✦)',
@@ -1619,8 +1662,11 @@
         'weave_list_tools / weave_get_tool_inputs / weave_run_tool ✦',
         'weave_find_model / weave_run_model / weave_upload_asset ✦',
         'weave_get_tool_run_output / weave_get_model_run_output / weave_cancel_tool_run ✦',
+        'weave_build_workflow / weave_get_node_catalog / weave_get_workflow ✦',
+        'weave_search_workspace / weave_request_report (credit usage) ✦',
         'get_figma_skill ✦',
         'generate_image (AI image → canvas, กิน credits) ✦',
+        'generate_vector_illustration (AI icon / illustration → vectors, กิน credits) ✦',
         'send_code_to_figma (local project → Code layer / Make) ✦'
       ],
       planRequired: 'pro',
@@ -1655,7 +1701,8 @@
         'Generative plugins (agent เขียน Figma plugin ลง account library) + Weave AI models/workflows (มี cost gate) - ก.ย. 2026',
         'Slides: เขียน presenter notes (slide.speakerNotes) ได้ - Console ทำไม่ได้เพราะไม่อยู่ใน public Plugin API',
         'มี Agent Skills พร้อมใช้ (design-to-code, generate-design/-library/-diagram, code-connect) + workflow skills เดี่ยว: video-interaction-mapper, generate-project-plan',
-        'รองรับ Mermaid → FigJam diagram generation · Setup ผ่าน OAuth ใน 5 นาที'
+        'รองรับ Mermaid → FigJam diagram generation · Setup ผ่าน OAuth ใน 5 นาที',
+        'พ.ย. 2026: get_comments (อ่าน comment + filter), create_branch, generate_vector_illustration (icon/illustration เป็น vector) และสร้าง Weave workflow ได้ (weave_build_workflow)'
       ],
       pros_en: [
         'Code Connect links components ↔ codebase (+ get_code_connect_suggestions / send_code_connect_mappings)',
@@ -1665,7 +1712,8 @@
         'Generative plugins (agent writes a Figma plugin into the account library) + Weave AI models/workflows (cost-gated) - Sep 2026',
         'Slides: writes presenter notes (slide.speakerNotes) - Console cannot, the property is not in the public Plugin API',
         'Bundled Agent Skills (design-to-code, generate-design/-library/-diagram, code-connect) + standalone workflow skills: video-interaction-mapper, generate-project-plan',
-        'Supports Mermaid → FigJam diagram generation · Setup via OAuth in 5 minutes'
+        'Supports Mermaid → FigJam diagram generation · Setup via OAuth in 5 minutes',
+        'Nov 2026: get_comments (read comments with filters), create_branch, generate_vector_illustration (icons/illustrations as vectors) and Weave workflow building (weave_build_workflow)'
       ],
       cons: [
         'Starter plan ได้แค่ 6 tool calls/เดือน → ไม่พอใช้จริง',
@@ -1683,7 +1731,7 @@
       bestFor_en: 'Teams on Professional+ who want first-party Code Connect + Write canvas',
       links: [
         { label: 'Developer Docs', url: 'https://developers.figma.com/docs/figma-mcp-server/' },
-        { label: 'Guide repo (server.json v2.2.163)', url: 'https://github.com/figma/mcp-server-guide/' },
+        { label: 'Guide repo (plugin v2.2.239)', url: 'https://github.com/figma/mcp-server-guide/' },
         { label: 'Plans & Permissions', url: 'https://developers.figma.com/docs/figma-mcp-server/plans-access-and-permissions/' },
         { label: 'Blog: 4 ways we use MCP (Slides/FigJam/Make)', url: 'https://www.figma.com/blog/4-ways-were-using-our-mcp-server-at-figma/' }
       ]
@@ -1772,13 +1820,22 @@
       sub: 'southleft · Plugin debugging + DS audit',
       maintainer: 'TJ Pitre / SouthLeft',
       logoColor: 'oklch(0.62 0.2 145)',
-      latestVersion: 'v1.46.0 (Oct 2026)',
-      lastUpdated: '2026-10-29',
-      stars: 1700,
-      starsLabel: '~1,700',
+      latestVersion: 'v2.3.1 (Nov 2026)',
+      lastUpdated: '2026-11-28',
+      stars: 3466,
+      starsLabel: '~3,466',
       npmWeekly: null,
-      tools: 130,
+      tools: 158,
       toolsList: [
+        'figma_enable_toolsets / figma_call (toolsets, ~85% fewer definition tokens) ✦ NEW v2.0',
+        'figma_resolve_components / figma_audit_adherence / figma_audit_code_adherence ✦ NEW v2.0',
+        'figma_check_library_parity / figma_bind_tokens ✦ NEW v2.0',
+        'figma_manage_dev_resources / figma_find_usages ✦ NEW v2.0',
+        'figma_import_svg / figma_import_image / figma_export_assets ✦ NEW v2.2',
+        'figjam_generate_diagram / figjam_replace_diagram / figjam_read_diagram (Mermaid) ✦ NEW v2.3',
+        'figma_generate_code_connect / figma_get_code_connect_map / figma_audit_code_connect ✦ NEW v2.3',
+        'figma_preview_code_connect / figma_publish_code_connect / figma_unpublish_code_connect (Local, CLI) ✦ NEW v2.3',
+        'figma_import_html (web page / HTML → token-bound layers) ✦ NEW v2.3',
         'figma_apply_animation',
         'figma_export_animation',
         'figma_apply_shader',
@@ -1824,7 +1881,7 @@
       writeCapability: 'yes',
       readCapability: true,
       debug: true,
-      codeConnect: false,
+      codeConnect: true,
       tokenMgmt: 'yes',
       pluginDebug: true,
       tokenEfficiency: 6,
@@ -1846,7 +1903,9 @@
       community: 'กำลังโต - design system practitioners แนะนำเยอะ',
       community_en: 'Growing - widely recommended by design-system practitioners',
       pros: [
-        '130 tools ครอบคลุมที่สุด (Local Mode, นับจาก repo v1.46.0 ต.ค. 2026; Cloud 102)',
+        '158 tools ครอบคลุมที่สุด (Local Mode, นับจาก README v2.3.1 พ.ย. 2026; Cloud 124)',
+        'v2.0 toolsets: เห็นแค่ core set ก่อน เปิดชุดอื่นด้วย figma_enable_toolsets - tool definition ลด ~59.6K → ~9.2K tokens ต่อข้อความ; มี DS adherence (resolve components, audit adherence ทั้ง Figma และโค้ด)',
+        'v2.2-2.3: นำเข้า SVG เป็น icon component/variant set ผูก token, export assets, Mermaid → FigJam diagram (redraw/read ได้), สร้าง/audit Code Connect จากโค้ดจริง, import web page เป็น layer ที่ผูก token - ไม่กิน AI credits',
         'Target lock (v1.36): figma_navigate(lock:true) pin command target ต่อไฟล์ ป้องกัน multi-file parallel work เขียนผิดไฟล์; ตรวจ guard ได้จาก targetLocked',
         'Figma Slots API (v1.35): 5 tool ใหม่ - สร้าง/populate/reset slot placeholder ใน component ผ่าน GA SlotNode, auto-layout จัดตำแหน่งให้เอง',
         'Full bidirectional token sync (v1.34): import apply diff เต็ม - create collection/variable + alias re-target + delete (replace-gated) + DTCG 2025.10',
@@ -1858,7 +1917,9 @@
         'Version tools จัดการ rate limit ดีสุดในกลุ่ม: 429 retry ×3 + honor Retry-After (cap 30s) + snapshot cache LRU 50; blame ใช้ binary search ~log2(N) calls ไม่ยิงทุก version'
       ],
       pros_en: [
-        '130 tools - most comprehensive (Local Mode, counted from repo v1.46.0, Oct 2026; Cloud 102)',
+        '158 tools - most comprehensive (Local Mode, counted from the v2.3.1 README, Nov 2026; Cloud 124)',
+        'v2.0 toolsets: only a core set is listed at first, others load with figma_enable_toolsets - tool definitions drop from ~59.6K to ~9.2K tokens per message; adds design-system adherence (resolve components, adherence audits for Figma and code)',
+        'v2.2-2.3: SVG import as icon components/variant sets bound to tokens, asset export, Mermaid → FigJam diagrams (redraw/read back), Code Connect generated and audited from real code, web page import as token-bound layers - no AI credits',
         'Target lock (v1.36): figma_navigate(lock:true) pins the per-file command target, preventing writes landing in the wrong file during multi-file parallel work; verify with targetLocked',
         'Figma Slots API (v1.35): 5 new tools - create/populate/reset slot placeholders inside a component via the GA SlotNode API, auto-layout handles positioning',
         'Full bidirectional token sync (v1.34): import applies the complete diff - create collections/variables + alias re-target + replace-gated delete + DTCG 2025.10 dialect',
@@ -1872,13 +1933,15 @@
       cons: [
         'Tools เยอะ → ต้องเรียนรู้ command shape',
         'Local Mode ต้องติด Bridge plugin เพิ่ม',
-        'Token usage ปานกลาง',
+        'Token usage ปานกลาง (v2.0 ลดลงมากด้วย toolsets)',
+        'v2.0: สคริปต์ที่เรียก tool นอก core ตรงๆ จะได้ "Tool &lt;name&gt; disabled" ต้องเปิด toolset ก่อน หรือตั้ง FIGMA_TOOLSETS=all',
         'version-history/diff/changelog ยิง Figma REST (Version History = Tier 2). ถ้าใช้ View/Collab seat จะได้แค่ 5/นาที (และ Tier 1 get file/nodes = 6 ครั้ง/เดือน) → งานใหญ่ยังติด 429 แม้จะ retry ให้; ทางแก้คือใช้ Dev/Full seat บน Pro+'
       ],
       cons_en: [
         'Many tools → a learning curve for command shapes',
         'Local Mode requires installing the Bridge plugin',
-        'Moderate token usage',
+        'Moderate token usage (much lower since v2.0 toolsets)',
+        'v2.0: scripts that call a non-core tool directly get "Tool &lt;name&gt; disabled" until its toolset is enabled, or set FIGMA_TOOLSETS=all',
         'version-history/diff/changelog hit the Figma REST API (Version History = Tier 2). On a View/Collab seat that is only 5/min (and Tier 1 get file/nodes = 6/month) → big jobs still hit 429 despite the retries; fix is a Dev/Full seat on Pro+'
       ],
       install: 'Remote (OAuth) หรือ\nDesktop Bridge plugin + local MCP server',
@@ -2464,8 +2527,11 @@
           { label: 'Set text content',             since:'2026-05', desc:'แก้ข้อความใน text node ทีละจุดหรือหลายจุด', eg:'แทนที่ Lorem ipsum ทั้งหน้าด้วย copy จริง', official:['partial'],           framelink:[], console:['figma_set_text'], claudetalk:['set_text_content','set_multiple_text_contents'], sunnyside:[], figmacli:['text','set'] },
           { label: 'Scan text nodes',              since:'2026-05', desc:'สแกนหา text node ทั้งหมดในขอบเขตที่เลือก', eg:'หาทุก text ในหน้าเพื่อทำ i18n รวดเดียว', official:[],                  framelink:[], console:[], claudetalk:['scan_text_nodes'], sunnyside:[], figmacli:['find'] },
           { label: 'Set corner radius',            since:'2026-05', desc:'ปรับความโค้งมุมของ node', eg:'ตั้ง radius การ์ดทุกใบเป็น 12px ให้เท่ากัน', official:['partial'],          framelink:[], console:[], claudetalk:['set_corner_radius'], sunnyside:[], figmacli:['set'] },
-          { label: 'Image fill',                   desc:'ใส่รูปเป็น fill ของ node', eg:'วางรูปสินค้าเป็นพื้นหลังของ thumbnail frame', official:[],                    framelink:[], console:['figma_set_image_fill'], claudetalk:['set_image'], sunnyside:[], figmacli:['image','render image=URL'] },
-          { label: 'SVG import / export',          desc:'นำเข้า/ส่งออก vector เป็น SVG', eg:'import โลโก้ SVG เข้า canvas หรือ export ไอคอนออก', official:[],                    framelink:['download_figma_images'], console:[], claudetalk:['set_svg','get_svg'], sunnyside:['partial'], figmacli:['icon','export'] },
+          { label: 'Image fill',                   desc:'ใส่รูปเป็น fill ของ node', eg:'วางรูปสินค้าเป็นพื้นหลังของ thumbnail frame', official:[],                    framelink:[], console:['figma_set_image_fill','figma_import_image'], claudetalk:['set_image'], sunnyside:[], figmacli:['image','render image=URL'] },
+          { label: 'SVG import / export',          desc:'นำเข้า/ส่งออก vector เป็น SVG', eg:'import โลโก้ SVG เข้า canvas หรือ export ไอคอนออก', official:[],                    framelink:['download_figma_images'], console:['figma_import_svg','figma_export_assets'], claudetalk:['set_svg','get_svg'], sunnyside:['partial'], figmacli:['icon','export'] },
+          { label: 'SVG icon set → components / variants', since:'2026-11', desc:'นำเข้า SVG ทั้งโฟลเดอร์เป็น icon component และ variant set จากชื่อไฟล์ ผูกสีกับ token, import ซ้ำอัปเดตของเดิมโดยคง override เมื่อโครง layer ไม่เปลี่ยน', eg:'นำเข้า icon 600 ไฟล์ เป็น set arrow-left ที่มี Size 16/24 + Style outline/solid', official:[], framelink:[], console:['figma_import_svg'], claudetalk:[], sunnyside:[], figmacli:[] },
+          { label: 'AI vector icon / illustration', since:'2026-11', desc:'สร้าง icon / logo / illustration จาก prompt เป็น vector ที่แก้ได้ - กิน Figma AI credits', eg:'ให้ AI วาด icon รูปจรวดแบบ line เป็น vector วางในไฟล์', official:['generate_vector_illustration'], framelink:[], console:[], claudetalk:[], sunnyside:[], figmacli:[] },
+          { label: 'Import web page / HTML → layers', since:'2026-11', desc:'render URL / localhost (Local Mode) / HTML ใน browser แล้วสร้างเป็น frame (auto layout เฉพาะส่วนที่จำลองได้ตรง) ผูก variable / text style ที่ค่าตรงกัน (Official มี generate_figma_design / html_to_figma ใน guide แต่ไม่อยู่ใน connector ของบัญชีนี้)', eg:'ดึงหน้า pricing จาก localhost:3000 เข้า Figma เป็น layer แก้ได้', official:[], framelink:[], console:['figma_import_html'], claudetalk:[], sunnyside:[], figmacli:[] },
           { label: 'Boolean operations',           desc:'รวม/ตัด/ซ้อน vector ด้วย union, subtract ฯลฯ', eg:'subtract วงกลมออกจากสี่เหลี่ยมเพื่อทำไอคอนแหวน', official:[],                    framelink:[], console:[], claudetalk:['boolean_operation'], sunnyside:[], figmacli:[] },
           { label: 'Grid / guides',                desc:'ตั้ง layout grid และเส้น guide ช่วยจัดวาง', eg:'วาง 12-column grid ให้หน้า desktop', official:[],                    framelink:[], console:[], claudetalk:['set_grid','get_grid','set_guide'], sunnyside:[], figmacli:['grid'] },
           { label: 'Convert to frame',             desc:'แปลง group/element เป็น frame เพื่อใช้ auto layout', eg:'แปลง group การ์ดเป็น frame ก่อนเปิด auto layout', official:[],                    framelink:[], console:[], claudetalk:['convert_to_frame'], sunnyside:[], figmacli:['frame','to-component'] },
@@ -2528,17 +2594,20 @@
           { label: 'Diff two versions',           since:'2026-05', desc:'เทียบความต่างระหว่าง 2 version แบบ side-by-side', eg:'diff v3 กับ v5 ดูว่า component ไหนเปลี่ยน', official:[], framelink:[], console:['figma_diff_versions'],            claudetalk:[], sunnyside:[], figmacli:[] },
           { label: 'Generate changelog',          since:'2026-05', desc:'สร้าง changelog อัตโนมัติจาก version history', eg:'gen changelog สำหรับ release note ของดีไซน์', official:[], framelink:[], console:['figma_generate_changelog'],        claudetalk:[], sunnyside:[], figmacli:[] },
           { label: 'Blame node (last editor)',    since:'2026-05', desc:'ดูว่าใครแก้ node นี้ล่าสุด คล้าย git blame', eg:'เช็กว่าใครเปลี่ยนสีปุ่มนี้และเมื่อไหร่', official:[], framelink:[], console:['figma_blame_node'],               claudetalk:[], sunnyside:[], figmacli:[] },
+          { label: 'Design-system adherence check', since:'2026-11', desc:'จับคู่ความต้องการ UI กับ component จริง (matched / possible / gap) แล้วตรวจ frame หรือโค้ดที่สร้างว่ามีของ hand-built หรือค่าไม่ผูก token', eg:'ก่อนสร้างหน้า dashboard เช็กว่ามี Card/Table ใน DS ไหม แล้ว audit ผลลัพธ์', official:[], framelink:[], console:['figma_resolve_components','figma_audit_adherence','figma_audit_code_adherence'], claudetalk:[], sunnyside:[], figmacli:[] },
         ]},
         { cat: 'Code Connect', features: [
-          { label: 'Get code connect map',        desc:'อ่าน mapping ที่ผูก component Figma กับ component ใน code', eg:'ดูว่า Button ใน Figma ผูกกับ <Button> ไฟล์ไหน', official:['get_code_connect_map'],         framelink:[], console:[], claudetalk:[], sunnyside:[], figmacli:[] },
+          { label: 'Get code connect map',        desc:'อ่าน mapping ที่ผูก component Figma กับ component ใน code', eg:'ดูว่า Button ใน Figma ผูกกับ <Button> ไฟล์ไหน', official:['get_code_connect_map'],         framelink:[], console:['figma_get_code_connect_map'], claudetalk:[], sunnyside:[], figmacli:[] },
           { label: 'Send mappings to Figma',      desc:'ส่ง mapping code↔design กลับขึ้น Figma', eg:'อัปเดต Code Connect ให้ dev เห็น snippet ใน Dev Mode', official:['send_code_connect_mappings'],   framelink:[], console:[], claudetalk:[], sunnyside:[], figmacli:[] },
           { label: 'Code connect suggestions',    since:'2026-05', desc:'แนะนำว่า component Figma ควรผูกกับไฟล์ code ไหน', eg:'AI เดาว่า Card น่าจะ map กับ Card.tsx', official:['get_code_connect_suggestions'], framelink:[], console:[], claudetalk:[], sunnyside:[], figmacli:[] },
           { label: 'Context for code connect',    since:'2026-05', desc:'ดึง context ที่จำเป็นก่อนทำ Code Connect mapping', eg:'ดึง prop/variant ของ component ไปช่วยเขียน mapping', official:['get_context_for_code_connect'], framelink:[], console:[], claudetalk:[], sunnyside:[], figmacli:[] },
           { label: 'Add code connect map',        since:'2026-05', desc:'เพิ่ม mapping ใหม่ระหว่าง component Figma กับ code', eg:'ผูก Input ใน Figma เข้ากับ Input.tsx ใหม่', official:['add_code_connect_map'],         framelink:[], console:[], claudetalk:[], sunnyside:[], figmacli:[] },
           { label: 'List file components (for mapping)', since:'2026-07', desc:'ดึงรายการ component ทั้งหมดในไฟล์ Figma ออกมาเพื่อเลือกทำ Code Connect mapping (list_file_components_for_code_connect ไม่เห็นใน Official connector แล้ว ณ 31 ต.ค. 2026)', eg:'list ทุก component ในไฟล์ design system แล้วไล่ map เข้ากับ code', official:[], framelink:[], console:[], claudetalk:[], sunnyside:[], figmacli:[] },
+          { label: 'Generate / audit / publish Code Connect files', since:'2026-11', desc:'เขียนไฟล์ .figma.ts จาก property ของ component และ props ในโค้ด, audit drift (gate CI ได้), preview/publish ผ่าน Code Connect CLI (Local)', eg:'gen Code Connect ของ Button จาก Button.tsx แล้วให้ CI fail ถ้า variant เปลี่ยน', official:[], framelink:[], console:['figma_generate_code_connect','figma_audit_code_connect','figma_publish_code_connect'], claudetalk:[], sunnyside:[], figmacli:[] },
         ]},
         { cat: 'Collaboration', features: [
-          { label: 'Post / get / delete comments', desc:'อ่าน เขียน หรือลบ comment บนไฟล์', eg:'โพสต์ comment ฝาก dev ว่าปุ่มนี้ต้องลิงก์ไปหน้าไหน', official:[], framelink:[], console:['figma_post_comment','figma_get_comments','figma_delete_comment'], claudetalk:[], sunnyside:[], figmacli:[] },
+          { label: 'Post / get / delete comments', desc:'อ่าน เขียน หรือลบ comment บนไฟล์', eg:'โพสต์ comment ฝาก dev ว่าปุ่มนี้ต้องลิงก์ไปหน้าไหน', official:['partial','get_comments'], framelink:[], console:['figma_post_comment','figma_get_comments','figma_delete_comment'], claudetalk:[], sunnyside:[], figmacli:[] },
+          { label: 'Create file branch', since:'2026-11', desc:'สร้าง branch จากไฟล์ Design หลัก (เฉพาะแผน Organization / Enterprise)', eg:'แตก branch "redesign-checkout" จากไฟล์ DS หลักก่อนแก้', official:['create_branch'], framelink:[], console:[], claudetalk:[], sunnyside:[], figmacli:[] },
           { label: 'Annotations',                  since:'2026-05', desc:'จัดการ annotation บอก spec ติดกับ node สำหรับ handoff', eg:'แปะ annotation บอกว่า input นี้ required + max 50 ตัว', official:[], framelink:[], console:['figma_get_annotations','figma_set_annotations','figma_get_annotation_categories'], claudetalk:['get_annotation','set_annotation'], sunnyside:[], figmacli:['annotate'] },
           { label: 'Scan nodes by type',           since:'2026-05', desc:'ค้นหา node ตามชนิด เช่น text, frame, instance', eg:'หา instance ทั้งหมดในหน้าเพื่อเช็ก override', official:[], framelink:[], console:[], claudetalk:['scan_text_nodes'], sunnyside:[], figmacli:['find','select'] },
           { label: 'Focus / select node',          since:'2026-05', desc:'เลื่อนไปโฟกัสหรือเลือก node บน canvas', eg:'สั่งให้ Figma เลื่อนไปที่ปุ่ม CTA แล้วเลือกไว้', official:[], framelink:[], console:['figma_navigate'], claudetalk:['get_selection','set_current_page'], sunnyside:[], figmacli:['focus','select'] },
@@ -2573,7 +2642,7 @@
           { label: 'Create / edit shader', since:'2026-09', desc:'สร้าง shader effect/fill ใหม่ลง account library แล้วแก้ source ได้ (ต้องโหลด skill figma-shaders)', eg:'ให้ AI เขียน grain/noise fill แบบ procedural ใช้ทั้งทีม', official:['create_shader','update_shader'], framelink:[], console:[], claudetalk:[], sunnyside:[], figmacli:[] },
           { label: 'Shaders used in a file', since:'2026-09', desc:'list shader ที่ไฟล์ใช้อยู่ พร้อม source pin ตาม version (อ่านได้แม้ไม่ใช่เจ้าของ)', eg:'ดูว่าไฟล์ hero ใช้ shader ตัวไหน version อะไร', official:['list_file_shaders'], framelink:[], console:[], claudetalk:[], sunnyside:[], figmacli:[] },
           { label: 'Generative plugins', since:'2026-09', desc:'ให้ agent เขียน Figma plugin (มี UI) ลง account library ทีม แล้วแก้ต่อได้', eg:'สร้าง plugin เปลี่ยน spacing ทั้ง frame ตาม token ที่เลือก', official:['create_generative_plugin','update_generative_plugin','get_generative_plugin','list_generative_plugins'], framelink:[], console:[], claudetalk:[], sunnyside:[], figmacli:[] },
-          { label: 'Weave AI models / workflows', since:'2026-09', desc:'รัน Weave workflow หรือ AI model (ภาพ/วิดีโอ) จาก agent - กิน Weave credits ต้อง approve ราคาก่อนทุกครั้ง', eg:'gen ภาพ hero ด้วย model ที่ระบุแล้ววางลงไฟล์', official:['weave_run_tool','weave_run_model','weave_find_model','weave_list_tools'], framelink:[], console:[], claudetalk:[], sunnyside:[], figmacli:[] },
+          { label: 'Weave AI models / workflows', since:'2026-09', desc:'รัน Weave tool (workflow ที่ publish เป็น tool) หรือ AI model (ภาพ/วิดีโอ) จาก agent และสร้าง/แก้ workflow ได้ (weave_build_workflow) แต่รัน workflow ตรงๆ ไม่ได้ - กิน Weave credits ต้อง approve ราคาก่อนทุกครั้ง', eg:'gen ภาพ hero ด้วย model ที่ระบุแล้ววางลงไฟล์', official:['weave_run_tool','weave_run_model','weave_find_model','weave_list_tools'], framelink:[], console:[], claudetalk:[], sunnyside:[], figmacli:[] },
         ]},
       ]
     },
@@ -2592,7 +2661,7 @@
           { label: 'Create code block',       since:'2026-05', desc:'สร้าง code block พร้อม syntax highlight บนบอร์ด', eg:'แปะ snippet API ตัวอย่างไว้อธิบายทีม', official:[], framelink:[], console:['figjam_create_code_block'],      claudetalk:[], sunnyside:[], figmacli:['blocks'] },
           { label: 'Create table',            since:'2026-05', desc:'สร้างตารางบนบอร์ด FigJam', eg:'สร้างตารางเปรียบเทียบ option A/B/C', official:[], framelink:[], console:['figjam_create_table'],           claudetalk:[], sunnyside:[], figmacli:['table'] },
           { label: 'Auto arrange items',      since:'2026-05', desc:'จัดเรียง object บนบอร์ดให้เป็นระเบียบอัตโนมัติ', eg:'จัด sticky ที่กระจัดกระจายให้เป็น grid', official:[], framelink:[], console:['figjam_auto_arrange'],           claudetalk:[], sunnyside:[], figmacli:['arrange'] },
-          { label: 'Generate diagram (Mermaid → FigJam)', since:'2026-05', desc:'แปลง Mermaid syntax เป็น diagram บน FigJam', eg:'พิมพ์ flowchart Mermaid แล้วได้ diagram จริง', official:['generate_diagram'], framelink:[], console:[], claudetalk:[], sunnyside:[], figmacli:[] },
+          { label: 'Generate diagram (Mermaid → FigJam)', since:'2026-05', desc:'แปลง Mermaid syntax เป็น diagram บน FigJam', eg:'พิมพ์ flowchart Mermaid แล้วได้ diagram จริง', official:['generate_diagram'], framelink:[], console:['figjam_generate_diagram','figjam_replace_diagram','figjam_read_diagram'], claudetalk:[], sunnyside:[], figmacli:[] },
         ]},
       ]
     },
@@ -2665,6 +2734,12 @@
     'Set corner radius': { d:"Adjust a node's corner radius", e:"Set every card radius to 12px so they match" },
     'Image fill': { d:"Use an image as a node's fill", e:"Place a product photo as the thumbnail frame background" },
     'SVG import / export': { d:"Import/export vectors as SVG", e:"Import an SVG logo onto the canvas, or export an icon" },
+    'SVG icon set → components / variants': { d:"Import a folder of SVGs as icon components and variant sets from file names, color bound to a token; re-importing updates them and keeps overrides when the layer structure is unchanged", e:"Import 600 icons as an arrow-left set with Size 16/24 + Style outline/solid" },
+    'AI vector icon / illustration': { d:"Generate an icon, logo or illustration from a prompt as editable vectors - spends Figma AI credits", e:"Have AI draw a line-style rocket icon as vectors in the file" },
+    'Import web page / HTML → layers': { d:"Render a URL, localhost (Local Mode) or HTML in a browser and rebuild it as frames (auto layout where its layout simulation matches the render), binding matching values to the file's variables and text styles (Official lists generate_figma_design / html_to_figma in its guide, but they are not in this account's connector)", e:"Pull the pricing page from localhost:3000 into Figma as editable layers" },
+    'Design-system adherence check': { d:"Match UI needs to real components (matched / possible / gap), then audit a built frame or generated code for hand-built look-alikes and unbound values", e:"Before building a dashboard, check the DS has Card/Table, then audit the result" },
+    'Generate / audit / publish Code Connect files': { d:"Write .figma.ts files from component properties and code props, audit drift (can gate CI), preview/publish through the Code Connect CLI (Local)", e:"Generate Button's Code Connect from Button.tsx and fail CI when a variant changes" },
+    'Create file branch': { d:"Create a branch from a main Design file (Organization / Enterprise plans only)", e:"Branch 'redesign-checkout' off the main DS file before editing" },
     'Boolean operations': { d:"Combine/subtract/intersect vectors with union, subtract, etc.", e:"Subtract a circle from a square to make a ring icon" },
     'Grid / guides': { d:"Set layout grids and guides to aid alignment", e:"Lay a 12-column grid on the desktop page" },
     'Convert to frame': { d:"Convert a group/element into a frame to use auto layout", e:"Convert a card group to a frame before enabling auto layout" },
@@ -2765,7 +2840,7 @@
     'Create / edit shader': { d:"Create a new shader effect/fill in the account library and edit its source (load the figma-shaders skill first)", e:"Have the AI write a procedural grain/noise fill for the whole team" },
     'Shaders used in a file': { d:"List the shaders a file uses, with source pinned to the referenced version (readable even if you are not the owner)", e:"See which shader and version the hero file uses" },
     'Generative plugins': { d:"Have the agent write a Figma plugin (with UI) into the team account library, then iterate on it", e:"Build a plugin that re-spaces a frame from a chosen token" },
-    'Weave AI models / workflows': { d:"Run a Weave workflow or AI model (image/video) from the agent - spends Weave credits, cost must be approved every run", e:"Generate a hero image with a named model and place it in the file" },
+    'Weave AI models / workflows': { d:"Run a Weave tool (a workflow published as a tool) or AI model (image/video) from the agent, and build/edit workflows (weave_build_workflow) - a workflow itself cannot be run; spends Weave credits, cost must be approved every run", e:"Generate a hero image with a named model and place it in the file" },
     'Speaker / presenter notes': { d:"Read/write a slide's presenter notes (slide.speakerNotes, markdown) - not in the public Plugin API, so only use_figma can", e:"Add talking points to every slide from an outline as bullets" },
     'Analyze app codebase': { d:"Scan a real codebase: framework, styling, vendor UI libs, component inventory + UI-kit-vs-design-system classification (Local Mode)", e:"Scan two apps and get duplicate components + the missing primitives" },
     'Extract tokens from code': { d:"Mine tokens from CSS/SCSS/Tailwind into DTCG with provenance (file:line), importable into Figma variables", e:"Turn the colors/spacing the app really uses into tokens.json and push to Figma" },
@@ -3184,13 +3259,13 @@
   // ── i18n: language toggle (static chrome + matrix labels) ──────────
   (function initLang() {
     var I18N_EN = {
-      'hero.eyebrow': '<span class="dot"></span> Updated 31 Oct 2026 · For BCIF Design Team',
+      'hero.eyebrow': '<span class="dot"></span> Updated 29 Nov 2026 · For BCIF Design Team',
       'hero.h1': 'Compare Figma MCP Servers 2026',
       'hero.lead': 'In-depth analysis of 5 Figma MCP servers and 1 local Desktop CLI - covering features, tool commands, update cadence, community feedback, design-system compatibility and DesignOps workflow. Built to help the BCIF team pick the right stack.',
       'hero.stat4label': 'First-party (write canvas beta)',
       'hero.stat4trend': 'Figma Official shipped use_figma',
-      'whatsnew.title': "What's new - update of Oct 31, 2026",
-      'whatsnew.desc': 'Oct 31: added Figma Console MCP v1.45.0 - v1.46.0 (motion, shaders, layout; 130 tools) and re-checked Figma Official MCP (still 42 tools, new create_session, skills v2.2.174). Earlier rounds: compared against the Aug 17, 2026 snapshot - tool counts for Official / Console / Sunnyside are taken from the live connected MCPs; Framelink / ClaudeTalk from their GitHub repos (this round re-checked Official + Console + figma-cli only).',
+      'whatsnew.title': "What's new - update of Nov 29, 2026",
+      'whatsnew.desc': 'Nov 29: added Figma Console MCP v2.0.0 - v2.3.1 (toolsets, design-system adherence, assets, FigJam diagrams, Code Connect, web page import; 158 tools) and Figma Official MCP 42 → 50 tools (get_comments, create_branch, generate_vector_illustration, 5 more Weave tools; skills v2.2.239). Oct 31: added Figma Console MCP v1.45.0 - v1.46.0 (motion, shaders, layout; 130 tools) and re-checked Figma Official MCP (still 42 tools, new create_session, skills v2.2.174). Earlier rounds: compared against the Aug 17, 2026 snapshot - tool counts for Official / Console / Sunnyside are taken from the live connected MCPs; Framelink / ClaudeTalk from their GitHub repos (this round re-checked Official + Console + figma-cli only).',
       'whatsnew.motion': 'Six new tools (verified against the live connected MCP on Jun 17, 2026) that <strong>no other server in the table can do</strong>: <code>get_motion_context</code> - pull a node’s keyframe/easing data and pre-compute it into CSS <code>@keyframes</code> + motion.dev snippets (use after <code>get_design_context</code> for motion-aware code gen); <code>export_video</code> - render a timeline node to MP4 server-side, async (presigned URL, poll via jobId); and a 4-tool shader library - <code>list/get_shader_effects</code> (post-effects sampling a raster) + <code>list/get_shader_fills</code> (generate pixels directly), reading source from the account library. This moves Official from pure design-to-code to also covering <strong>motion + video + shader</strong>.',
       'whatsnew.slides': 'Per the <a href="https://www.figma.com/blog/4-ways-were-using-our-mcp-server-at-figma/" target="_blank" rel="noopener">Figma blog (Jun 16, 2026)</a>, the MCP server now works across <strong>Figma Slides, FigJam, Figma Make, and the Figma agent</strong> via the <code>use_figma</code> tool plus the new <code>/figma-use-slides</code> skill - you can create or refresh decks from a prompt (e.g. "update my AI deck, pull from Slack/Drive/blog"), with custom-font support (renders your uploaded typefaces, not web-safe approximations). The Slides → Write tab now shows <code>use_figma</code> in the Official column. <em>Note:</em> the <code>tools-and-prompts</code> docs page does not yet list Slides under <code>use_figma</code>’s supported file types - capability shipped ahead of the docs.',
       'whatsnew.official': 'Added <code>download_assets</code> - batch-download assets (images/icons) from a Figma file. Closes the gap where only inbound <code>upload_assets</code> existed; assets now flow both ways - directly useful for design-to-code handoff when pulling icon sets / illustrations into a repo.',
