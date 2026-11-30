@@ -892,7 +892,7 @@
      ========================================================= -->
 <section class="hero" id="overview">
   <div class="container">
-    <div class="hero-eyebrow" data-i18n="hero.eyebrow"><span class="dot"></span> Updated 29 Nov 2026 · For BCIF Design Team</div>
+    <div class="hero-eyebrow" data-i18n="hero.eyebrow"><span class="dot"></span> Updated 30 Nov 2026 · For BCIF Design Team</div>
     <h1 data-i18n="hero.h1">เปรียบเทียบ Figma MCP Servers ปี 2026</h1>
     <p class="lead" data-i18n="hero.lead">
       วิเคราะห์เชิงลึก 5 Figma MCP servers และ 1 local Desktop CLI ครอบคลุม features, tools commands, update cadence,
@@ -914,7 +914,7 @@
       <div class="stat">
         <div class="stat-label">Most tools</div>
         <div class="stat-value">158</div>
-        <div class="stat-trend">Figma Console MCP v2.3.1</div>
+        <div class="stat-trend">Figma Console MCP v2.4.1</div>
       </div>
       <div class="stat">
         <div class="stat-label">npm weekly downloads</div>
@@ -931,16 +931,42 @@
 </section>
 
 <!-- =========================================================
-     WHAT'S NEW (29 Nov 2026)
+     WHAT'S NEW (30 Nov 2026)
      ========================================================= -->
 <section id="whatsnew">
   <div class="container">
     <div class="section-eyebrow">Changelog</div>
-    <h2 class="section-title" data-i18n="whatsnew.title">มีอะไรใหม่ - รอบอัปเดต 29 พ.ย. 2026</h2>
+    <h2 class="section-title" data-i18n="whatsnew.title">มีอะไรใหม่ - รอบอัปเดต 30 พ.ย. 2026</h2>
     <p class="section-desc" data-i18n="whatsnew.desc">
-      แสดง 3 รอบล่าสุด: 29 พ.ย. (Console v2.3.1, Official 50 tools), 31 ต.ค. และ 21 ต.ค. 2026 · รอบเก่ากว่านั้นกด Read more ด้านล่าง
+      แสดง 3 รอบล่าสุด: 30 พ.ย. (Console v2.4.1), 29 พ.ย. (Console v2.3.1, Official 50 tools) และ 31 ต.ค. 2026 · รอบเก่ากว่านั้นกด Read more ด้านล่าง
     </p>
     <div style="display:grid; gap:12px; margin-top:16px;">
+      <article class="card wn" style="--wn: oklch(0.62 0.2 145);">
+        <header class="wn-head">
+          <h3 class="wn-title">Figma Console MCP v2.3.1 → v2.4.1</h3>
+          <p class="wn-meta">อัปเดต 30 พ.ย. · ออก 29 พ.ย. 2026 · <strong>158 tools</strong> (Local) / 127 (Cloud)</p>
+        </header>
+        <dl class="wn-list">
+          <dt>v2.4.0 <span>MCP Apps</span></dt>
+          <dd><ul>
+            <li><strong>Design System Dashboard:</strong> ปุ่ม <em>Ask to fix</em> ส่ง finding พร้อมวิธีแก้เข้า chat (เรื่องที่ต้องตัดสินใจก่อน ให้ AI เสนอทางเลือก) และ <em>Open in Figma</em> เลือก node ที่ finding พูดถึง</li>
+            <li><strong>Token Browser:</strong> download เป็น DTCG JSON, CSS variables, Tailwind v4, SCSS, TypeScript หรือ flat JSON · ติ๊ก token / finding แล้ว AI เห็นใน message ถัดไป</li>
+            <li>theme สว่าง/มืดตาม chat, full screen (client ที่รองรับ), ใช้ใน <strong>Cloud Mode</strong> ได้ รวม <code>figma_audit_design_system_report</code></li>
+            <li>เปิดเป็นค่าเริ่มต้น แสดงเฉพาะ client ที่ render ได้ (ปิดด้วย <code>ENABLE_MCP_APPS=false</code>) · แก้อาการเปิด app ไม่ได้ตั้งแต่ v2.0</li>
+          </ul></dd>
+          <dt>v2.4.1 <span>audit</span></dt>
+          <dd><ul>
+            <li>แยก primitive tier จากชื่อและโครงสร้าง ไม่ใช่จำนวน raw value: ระบบใหญ่หลาย mode (เช่น Primer) ไม่ถูกข้าม color token แล้ว</li>
+            <li>จับชื่อสีแบบ <code>color/blue/500</code> ได้ · คะแนน alias usage ของบางระบบเปลี่ยน (Primer 98 → 73, Carbon 82 → 72)</li>
+          </ul></dd>
+          <dt>v2.3.2-3 <span>fixes</span></dt>
+          <dd><ul>
+            <li>ไฟล์ที่ pin ไว้หลุดการเชื่อมต่อ คำสั่งไม่ไหลไปไฟล์อื่นแล้ว · FigJam/Slides บอกตรงๆ ว่าไม่มี variable, <code>figma_list_open_files</code> แสดง <code>editorType</code></li>
+            <li>web import ไม่ค้างเพราะ font และคง weight เดิม · หัวลูกศร FigJam ชี้ถูกทิศ · แก้ Code Connect mapping</li>
+          </ul></dd>
+        </dl>
+        <p class="wn-note">ไม่ต้อง re-import Desktop Bridge plugin. Fork <code>@mp3wizard/figma-console-mcp</code> ยังอยู่ที่ <strong>v2.3.2</strong> ยังไม่ merge v2.4.x (ใช้จาก upstream <code>figma-console-mcp</code>). ข้อมูลจาก CHANGELOG ยังไม่ได้ลองเรียก tool จริง · Official MCP เช็ก 30 พ.ย.: ยัง 50 tools, guide repo ไม่มี commit ใหม่</p>
+      </article>
       <article class="card wn" style="--wn: oklch(0.62 0.2 145);">
         <header class="wn-head">
           <h3 class="wn-title">Figma Console MCP v1.46.0 → v2.3.1</h3>
@@ -1025,6 +1051,7 @@
           <code>figma-implement-motion</code> แก้การซ้อน <code>transformTemplate</code>.
           <em>ยังไม่ได้ทดสอบเรียก tool จริง</em> - ข้อมูลจาก tool list ของ connector และ commit ใน guide repo.</div></div>
       </article>
+      <details class="wn-round"><summary>Read more: รอบอัปเดตก่อนหน้า <span>ก.ค. – 21 ต.ค. 2026 · 26 รายการ</span></summary><div class="wn-stack">
       <article class="card wn" style="--wn: oklch(0.6 0.18 250);">
         <h3 class="wn-title">Figma Official MCP: 40 → 42 tools - <code>generate_image</code> + <code>send_code_to_figma</code> (guide v2.2.126 → v2.2.163)</h3>
         <p class="wn-p">นับจาก remote connector ที่เชื่อมต่อจริง (21 ต.ค. 2026) ได้ <strong>42 tools</strong> เพิ่มมา 2 ตัว ตรงกับประกาศ Config India 15 ต.ค. ("Create code layers, edit specs, or generate images on the Figma canvas", faster performance, 20 partners ใหม่).</p>
@@ -1056,7 +1083,6 @@
           <strong>figma-cli</strong> ยัง <strong>v2.2.5</strong> (tag ล่าสุด) - มี fix ใหม่ยังไม่ปล่อย release (21 ต.ค.): เชื่อมต่อกับไฟล์ Figma Slides ได้และเคารพ <code>FIGMA_FILE</code> ก่อน daemon bind; npm <code>figma-ds-cli</code> ล่าสุด 2.2.1 (ตามหลัง GitHub tag).
         </p>
       </article>
-      <details class="wn-round"><summary>Read more: รอบอัปเดตก่อนหน้า <span>ก.ค. – 3 ต.ค. 2026 · 22 รายการ</span></summary><div class="wn-stack">
       <article class="card wn" style="--wn: oklch(0.6 0.18 250);">
         <h3 class="wn-title">Figma Slides: Official MCP ใส่ Presenter notes (speaker notes) ได้ - Console MCP ยังทำไม่ได้</h3>
         <p class="wn-p">ผ่าน <code>use_figma</code> + skill <code>/figma-use-slides</code>: อ่าน/เขียน property <code>slide.speakerNotes</code> บน <code>SlideNode</code> เป็น markdown string
@@ -1769,8 +1795,8 @@
       sub: 'southleft · Plugin debugging + DS audit',
       maintainer: 'TJ Pitre / SouthLeft',
       logoColor: 'oklch(0.62 0.2 145)',
-      latestVersion: 'v2.3.1 (Nov 2026)',
-      lastUpdated: '2026-11-28',
+      latestVersion: 'v2.4.1 (Nov 2026)',
+      lastUpdated: '2026-11-29',
       stars: 3466,
       starsLabel: '~3,466',
       npmWeekly: null,
@@ -1785,6 +1811,7 @@
         'figma_generate_code_connect / figma_get_code_connect_map / figma_audit_code_connect ✦ NEW v2.3',
         'figma_preview_code_connect / figma_publish_code_connect / figma_unpublish_code_connect (Local, CLI) ✦ NEW v2.3',
         'figma_import_html (web page / HTML → token-bound layers) ✦ NEW v2.3',
+        'figma_browse_tokens / figma_audit_design_system (MCP Apps: Ask to fix, token download, Local + Cloud) ✦ NEW v2.4',
         'figma_apply_animation',
         'figma_export_animation',
         'figma_apply_shader',
@@ -1852,9 +1879,10 @@
       community: 'กำลังโต - design system practitioners แนะนำเยอะ',
       community_en: 'Growing - widely recommended by design-system practitioners',
       pros: [
-        '158 tools ครอบคลุมที่สุด (Local Mode, นับจาก README v2.3.1 พ.ย. 2026; Cloud 124)',
+        '158 tools ครอบคลุมที่สุด (Local Mode, นับจาก README v2.4.1 พ.ย. 2026; Cloud 127)',
         'v2.0 toolsets: เห็นแค่ core set ก่อน เปิดชุดอื่นด้วย figma_enable_toolsets - tool definition ลด ~59.6K → ~9.2K tokens ต่อข้อความ; มี DS adherence (resolve components, audit adherence ทั้ง Figma และโค้ด)',
         'v2.2-2.3: นำเข้า SVG เป็น icon component/variant set ผูก token, export assets, Mermaid → FigJam diagram (redraw/read ได้), สร้าง/audit Code Connect จากโค้ดจริง, import web page เป็น layer ที่ผูก token - ไม่กิน AI credits',
+        'v2.4 MCP Apps: Token Browser (download DTCG / CSS / Tailwind v4 / SCSS / TS) และ Design System Dashboard ที่สั่ง Ask to fix / Open in Figma ได้ ใช้ได้ทั้ง Local และ Cloud (client ต้องรองรับ MCP Apps)',
         'Target lock (v1.36): figma_navigate(lock:true) pin command target ต่อไฟล์ ป้องกัน multi-file parallel work เขียนผิดไฟล์; ตรวจ guard ได้จาก targetLocked',
         'Figma Slots API (v1.35): 5 tool ใหม่ - สร้าง/populate/reset slot placeholder ใน component ผ่าน GA SlotNode, auto-layout จัดตำแหน่งให้เอง',
         'Full bidirectional token sync (v1.34): import apply diff เต็ม - create collection/variable + alias re-target + delete (replace-gated) + DTCG 2025.10',
@@ -1866,9 +1894,10 @@
         'Version tools จัดการ rate limit ดีสุดในกลุ่ม: 429 retry ×3 + honor Retry-After (cap 30s) + snapshot cache LRU 50; blame ใช้ binary search ~log2(N) calls ไม่ยิงทุก version'
       ],
       pros_en: [
-        '158 tools - most comprehensive (Local Mode, counted from the v2.3.1 README, Nov 2026; Cloud 124)',
+        '158 tools - most comprehensive (Local Mode, counted from the v2.4.1 README, Nov 2026; Cloud 127)',
         'v2.0 toolsets: only a core set is listed at first, others load with figma_enable_toolsets - tool definitions drop from ~59.6K to ~9.2K tokens per message; adds design-system adherence (resolve components, adherence audits for Figma and code)',
         'v2.2-2.3: SVG import as icon components/variant sets bound to tokens, asset export, Mermaid → FigJam diagrams (redraw/read back), Code Connect generated and audited from real code, web page import as token-bound layers - no AI credits',
+        'v2.4 MCP Apps: Token Browser (download DTCG / CSS / Tailwind v4 / SCSS / TS) and a Design System Dashboard with Ask to fix / Open in Figma, in Local and Cloud Mode (client must support MCP Apps)',
         'Target lock (v1.36): figma_navigate(lock:true) pins the per-file command target, preventing writes landing in the wrong file during multi-file parallel work; verify with targetLocked',
         'Figma Slots API (v1.35): 5 new tools - create/populate/reset slot placeholders inside a component via the GA SlotNode API, auto-layout handles positioning',
         'Full bidirectional token sync (v1.34): import applies the complete diff - create collections/variables + alias re-target + replace-gated delete + DTCG 2025.10 dialect',
@@ -3208,13 +3237,13 @@
   // ── i18n: language toggle (static chrome + matrix labels) ──────────
   (function initLang() {
     var I18N_EN = {
-      'hero.eyebrow': '<span class="dot"></span> Updated 29 Nov 2026 · For BCIF Design Team',
+      'hero.eyebrow': '<span class="dot"></span> Updated 30 Nov 2026 · For BCIF Design Team',
       'hero.h1': 'Compare Figma MCP Servers 2026',
       'hero.lead': 'In-depth analysis of 5 Figma MCP servers and 1 local Desktop CLI - covering features, tool commands, update cadence, community feedback, design-system compatibility and DesignOps workflow. Built to help the BCIF team pick the right stack.',
       'hero.stat4label': 'First-party (write canvas beta)',
       'hero.stat4trend': 'Figma Official shipped use_figma',
-      'whatsnew.title': "What's new - update of Nov 29, 2026",
-      'whatsnew.desc': 'Showing the 3 latest rounds: Nov 29 (Console v2.3.1, Official 50 tools), Oct 31 and Oct 21, 2026. Older rounds are under Read more below. Cards are written in Thai.',
+      'whatsnew.title': "What's new - update of Nov 30, 2026",
+      'whatsnew.desc': 'Showing the 3 latest rounds: Nov 30 (Console v2.4.1), Nov 29 (Console v2.3.1, Official 50 tools) and Oct 31, 2026. Older rounds are under Read more below. Cards are written in Thai.',
       'whatsnew.motion': 'Six new tools (verified against the live connected MCP on Jun 17, 2026) that <strong>no other server in the table can do</strong>: <code>get_motion_context</code> - pull a node’s keyframe/easing data and pre-compute it into CSS <code>@keyframes</code> + motion.dev snippets (use after <code>get_design_context</code> for motion-aware code gen); <code>export_video</code> - render a timeline node to MP4 server-side, async (presigned URL, poll via jobId); and a 4-tool shader library - <code>list/get_shader_effects</code> (post-effects sampling a raster) + <code>list/get_shader_fills</code> (generate pixels directly), reading source from the account library. This moves Official from pure design-to-code to also covering <strong>motion + video + shader</strong>.',
       'whatsnew.slides': 'Per the <a href="https://www.figma.com/blog/4-ways-were-using-our-mcp-server-at-figma/" target="_blank" rel="noopener">Figma blog (Jun 16, 2026)</a>, the MCP server now works across <strong>Figma Slides, FigJam, Figma Make, and the Figma agent</strong> via the <code>use_figma</code> tool plus the new <code>/figma-use-slides</code> skill - you can create or refresh decks from a prompt (e.g. "update my AI deck, pull from Slack/Drive/blog"), with custom-font support (renders your uploaded typefaces, not web-safe approximations). The Slides → Write tab now shows <code>use_figma</code> in the Official column. <em>Note:</em> the <code>tools-and-prompts</code> docs page does not yet list Slides under <code>use_figma</code>’s supported file types - capability shipped ahead of the docs.',
       'whatsnew.official': 'Added <code>download_assets</code> - batch-download assets (images/icons) from a Figma file. Closes the gap where only inbound <code>upload_assets</code> existed; assets now flow both ways - directly useful for design-to-code handoff when pulling icon sets / illustrations into a repo.',
